@@ -18,7 +18,7 @@
   </div>
 </header>
 
-<section class="s tight" style="background:var(--dark)">
+<section class="s tight dark">
   <div class="wrap">
     <div class="viewer" data-view="inplane" data-compare="linear|ours"></div>
   </div>
@@ -33,7 +33,7 @@
       <div class="card"><h3>Error map</h3><p>Shows the absolute difference to the real scan, from dark (no error) to bright yellow (large error). Scanned slices have zero error by construction: every method keeps them exactly.</p></div>
     </div>
     <div class="note" style="margin-top:24px"><b>About these cases.</b> Seven subjects from the radiologist-review export, drawn at random from each dataset's test split before any reconstruction was computed. We picked one per dataset and slice-reduction factor (the brain-tumour case at 1 in 4 is the best-scoring example also used on our poster). Brain-tumour (BraTS) scans were originally acquired with thick slices, so even the real scan looks stepped across slices. Knee volumes are shown at half in-plane resolution to keep downloads small. Volumes are 8-bit, windowed at the real scan's 99.5th percentile. Uniform sampling only; the irregular-pattern results are on the <a href="projects/ir3c.html">IR3C page</a>.</div>
-    <div class="center" style="margin-top:28px"><a class="btn dark" data-link="viewerQuiz" target="_blank" rel="noopener">Test your eye: real or reconstructed? →</a></div>
+    <div class="center" style="margin-top:28px"><a class="btn primary" href="realorai.html">Test your eye: real or AI? →</a> <a class="btn line" data-link="viewerQuiz" target="_blank" rel="noopener">3-D version of the quiz</a></div>
   </div>
 </section>
 <script src="assets/js/site.js"></script>

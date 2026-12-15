@@ -19,7 +19,7 @@ const SITE = {
   ],
   // Order = research journey. status/venue are shown on cards, headers and the progress page.
   projects: [
-    { id: 'icspis', n: 1, href: 'projects/icspis.html', tag: 'Classical baselines', venue: 'ICSPIS', status: 'Conference paper',
+    { id: 'icspis', n: 1, href: 'projects/icspis.html', tag: 'Classical baselines', venue: 'ICSPIS', status: 'Accepted',
       title: 'How far can classical interpolation go?', short: '13 classical methods benchmarked on two brain-tumour cohorts.',
       img: 'icspis_2023_quadratic' },
     { id: 'euvip', n: 2, href: 'projects/euvip.html', tag: 'Generative diffusion', venue: 'EUVIP', status: 'Accepted',
@@ -28,10 +28,10 @@ const SITE = {
     { id: 'residual', n: 3, href: 'projects/residual.html', tag: 'Internal study', venue: 'Bridging experiments', status: 'Completed',
       title: 'From generating to correcting', short: 'Anchor the diffusion model on interpolation and predict only a correction.',
       img: 'brain_x4_sag_corr' },
-    { id: 'ir3c', n: 4, href: 'projects/ir3c.html', tag: 'Our model', venue: 'Journal manuscript (BSPC)', status: 'Journal submission',
+    { id: 'ir3c', n: 4, href: 'projects/ir3c.html', tag: 'Our model', venue: 'Journal manuscript (BSPC)', status: 'In progress',
       title: 'IR3C: anchor, then correct — in 3-D', short: 'One fast 3-D network, robust to irregular and motion-damaged slice patterns.',
       img: 'brain_x4_sag_ir3c', star: true },
-    { id: 'isbi', n: 5, href: 'projects/isbi.html', tag: 'Uncertainty', venue: 'ISBI', status: 'Conference paper',
+    { id: 'isbi', n: 5, href: 'projects/isbi.html', tag: 'Uncertainty', venue: 'ISBI', status: 'Under review',
       title: 'Can the AI tell us where it is unsure?', short: 'Does calibrated uncertainty survive irregular slice gaps?',
       img: 'uq_case_002_std' },
     { id: 'review', n: 6, href: 'projects/review.html', tag: 'Literature review', venue: 'Journal review', status: 'Under review',
@@ -62,6 +62,7 @@ function buildNav() {
         <li><a class="l ${page === 'home' ? 'on' : ''}" href="${A('index.html')}">Overview</a></li>
         <li class="has-drop"><button class="l ${SITE.projects.some(p => p.id === page) ? 'on' : ''}" data-drop>Projects ▾</button><div class="drop">${projLinks}</div></li>
         <li><a class="l ${page === 'progress' ? 'on' : ''}" href="${A('progress.html')}">Progress</a></li>
+        <li><a class="l ${page === 'realorai' ? 'on' : ''}" href="${A('realorai.html')}">Real or AI?</a></li>
         <li><a class="l ${page === 'team' ? 'on' : ''}" href="${A('index.html#team')}">Team</a></li>
         <li><a class="l cta" href="${A('explore.html')}">Explore scans</a></li>
       </ul>
@@ -82,6 +83,7 @@ function buildNav() {
       <div><h4>Projects</h4>${SITE.projects.map(p => `<a href="${A(p.href)}">${p.n}. ${p.tag}</a>`).join('')}</div>
       <div><h4>Explore</h4>
         <a href="${A('explore.html')}">Interactive scan explorer</a>
+        <a href="${A('realorai.html')}">Real or AI? DICOM challenge</a>
         <a href="${A('progress.html')}">Progress &amp; timeline</a>
         <a href="${SITE.viewerQuiz}" target="_blank" rel="noopener">Real or reconstructed? (quiz)</a>
         <a href="${SITE.reviewSite}" target="_blank" rel="noopener">Review paper website</a>

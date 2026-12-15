@@ -26,7 +26,7 @@
       <div class="stat"><div class="n">6</div><p>connected studies, from classical baselines to a critical review</p></div>
       <div class="stat"><div class="n">3</div><p>anatomies and datasets: brain tumour, healthy brain, knee</p></div>
       <div class="stat"><div class="n">7</div><p>classical and deep-learning comparators re-trained and tested on equal terms</p></div>
-      <div class="stat ai"><div class="n">2</div><p>public interactive tools: this explorer and the "real or reconstructed?" viewer</p></div>
+      <div class="stat ai"><div class="n">3</div><p>public interactive tools: the 3-D scan explorer, the real-or-AI DICOM challenge, and the 3-D "real or reconstructed?" viewer</p></div>
     </div>
   </div>
 </section>
@@ -75,6 +75,7 @@ const TL = [
   ['Nov 2026', 'icspis', 'ICSPIS presentation', 'Classical benchmark presented at the conference.', 'pub'],
   ['Nov 2026', 'ir3c', 'Radiologist review set and public viewer', 'Blinded and diagnostic volumes exported for a reader study; a public "real or reconstructed?" viewer released.', 'pub'],
   ['Dec 2026', 'ir3c', 'Journal manuscript for BSPC', 'Full revision of the IR3C manuscript; every checkpoint re-selected on 122 validation volumes before final testing.', 'ai'],
+  ['Dec 2026', 'ir3c', 'Real-or-AI DICOM slice sets', '100 real and 100 IR3C-generated 12-bit DICOM slices per anatomy (brain, knee) with identical headers, for blinded viewing; 20 of them are playable on this site.', 'pub'],
   ['Dec 2026', 'all', 'GITEX poster and project website', 'Whole-programme roll-up poster for the public, and this website.', 'pub'],
 ];
 const NAME = Object.fromEntries(SITE.projects.map(p => [p.id, p.tag]));

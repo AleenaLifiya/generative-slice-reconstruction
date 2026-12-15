@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real or AI?</title>
+<meta name="description" content="Can you tell a real MRI slice from one our AI reconstructed? 20 DICOM slices of brain and knee, viewed like a radiologist would.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .game { display: grid; grid-template-columns: 1fr 340px; gap: 18px; background: var(--dark); color: var(--ivory); border-radius: 18px; padding: 18px; }
+  .g-stage { position: relative; background: #000; border-radius: 12px; aspect-ratio: 1; overflow: hidden; cursor: crosshair; touch-action: none; display: flex; align-items: center; justify-content: center; }
+  .g-stage canvas { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+  .g-hud { position: absolute; left: 12px; bottom: 10px; font: 500 .72rem/1.4 ui-monospace, Menlo, Consolas, monospace; color: #d2c9bd; pointer-events: none; text-shadow: 0 1px 2px #000; }
+  .g-hud.r { left: auto; right: 12px; text-align: right; }
+  .g-top { position: absolute; left: 12px; top: 10px; font: 500 .72rem/1.4 ui-monospace, Menlo, Consolas, monospace; color: #d2c9bd; pointer-events: none; text-shadow: 0 1px 2px #000; }
+  .g-stamp { position: absolute; top: 12px; right: 12px; font: 700 .8rem var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; display: none; }
+  .g-stamp.real { display: block; background: var(--ivory); color: var(--ink); }
+  .g-stamp.ai { display: block; background: var(--ai); color: #fff; }
+  .g-side { display: flex; flex-direction: column; gap: 14px; }
+  .g-side h4 { font-family: var(--sans); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: #d2b26a; font-weight: 600; margin-bottom: 6px; }
+  .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .thumbs button { position: relative; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; aspect-ratio: 1; }
+  .thumbs button canvas { width: 100%; height: 100%; display: block; }
+  .thumbs button.on { border-color: var(--ivory); }
+  .thumbs button i { position: absolute; left: 3px; top: 3px; font: 700 .6rem var(--sans); font-style: normal; color: #fff; background: rgba(0,0,0,.6); padding: 1px 4px; border-radius: 4px; }
+  .thumbs button.ok::after, .thumbs button.no::after { position: absolute; right: 3px; bottom: 3px; width: 16px; height: 16px; border-radius: 50%; font: 700 .65rem/16px var(--sans); text-align: center; color: #fff; }
+  .thumbs button.ok::after { content: '✓'; background: #5f8f5a; }
+  .thumbs button.no::after { content: '✗'; background: #a9493a; }
+  .guess { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .guess button { padding: 14px; border-radius: 12px; border: 1.5px solid #5d554d; background: none; color: var(--ivory); font: 700 1rem var(--sans); cursor: pointer; transition: background .15s; }
+  .guess button:hover:not(:disabled) { background: #2f2a25; }
+  .guess button.ai-b:hover:not(:disabled) { border-color: var(--ai-light); }
+  .guess button:disabled { opacity: .4; cursor: default; }
+  .verdict { background: #2f2a25; border-radius: 12px; padding: 12px 14px; font-size: .86rem; color: var(--ivory2); min-height: 74px; line-height: 1.5; }
+  .verdict b { color: var(--ivory); }
+  .verdict .big { font-family: var(--serif); font-size: 1.15rem; color: var(--ivory); display: block; margin-bottom: 2px; }
+  .score { display: flex; align-items: baseline; gap: 10px; }
+  .score .n { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; line-height: 1; }
+  .g-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .g-tools .btn { padding: 7px 12px; font-size: .8rem; }
+  .g-tools a.btn { text-decoration: none; }
+  @media (max-width: 920px) { .game { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="realorai" data-root="">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Overview</a> / Real or AI?</div>
+    <h1>Real or AI? <em>Can you tell which slices were never scanned?</em></h1>
+    <p class="lede">Twenty real DICOM images — the file format scanners produce — of brain and knee MRI. Half were acquired by a scanner. The other half were never scanned: our model reconstructed them from the slices around them. Look closely, adjust the contrast like a radiologist, and make your call.</p>
+  </div>
+</header>
+
+<section class="s tight dark">
+  <div class="wrap">
+    <div class="ctrls" style="margin-bottom:14px">
+      <div class="seg" id="set" style="background:#2f2a25"><button class="on" data-v="brain">Brain tumour (T2-FLAIR)</button><button data-v="knee">Knee (3-D DESS)</button></div>
+    </div>
+    <div class="game">
+      <div>
+        <div class="g-stage" id="stage" tabindex="0" aria-label="DICOM viewer: drag to change window and level, scroll to zoom">
+          <canvas id="cv"></canvas>
+          <div class="g-top" id="hud-top"></div>
+          <div class="g-hud" id="hud-l"></div>
+          <div class="g-hud r" id="hud-r"></div>
+          <span class="g-stamp" id="stamp"></span>
+        </div>
+      </div>
+      <div class="g-side">
+        <div><h4>Pick an image</h4><div class="thumbs" id="thumbs"></div></div>
+        <div><h4>Your call</h4>
+          <div class="guess"><button id="b-real">Real scan</button><button id="b-ai" class="ai-b">AI-generated</button></div></div>
+        <div class="verdict" id="verdict">Look at image 1. Drag on it to change brightness and contrast; scroll or pinch to zoom.</div>
+        <div><h4>Score</h4><div class="score"><span class="n" id="score">0 / 0</span><span class="muted small" id="score-sub">brain + knee</span></div></div>
+        <div class="g-tools">
+          <button class="btn ghost" id="reset">Reset view</button>
+          <a class="btn ghost" id="dl" download>Download .dcm</a>
+          <button class="btn ghost" id="reveal">Reveal all</button>
+        </div>
+        <p class="v-help">Controls: drag ↔ contrast (window), drag ↕ brightness (level), wheel or pinch to zoom, double-click to reset, ← → for the next image.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap split" style="align-items:start">
+    <div class="prose rv">
+      <div class="eyebrow">About these images</div>
+      <h2 style="font-size:2rem;margin:10px 0 14px">A fair test, with one honest caveat</h2>
+      <ul>
+        <li><b>Real slices</b> come from held-out test scans (BraTS 2023 glioma FLAIR; OAI-ZIB knee).</li>
+        <li><b>AI slices</b> were removed from <i>other</i> test scans and rebuilt by IR3C, our model, from the slices kept around them. No scan contributes both a real and an AI slice.</li>
+        <li><b>Identical presentation:</b> same 12-bit DICOM format, orientation, size, intensity scaling and header fields. Nothing in the file says which is which.</li>
+        <li><b>Caveat:</b> the AI slices are the <i>best-scoring</i> reconstructions from the easiest setting (1 in 2 slices kept, so each one sits right next to a scanned slice). They show what the model can do at its best, not a typical case. For typical cases, see the <a href="explore.html">scan explorer</a>.</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <div class="note"><b>Why DICOM?</b> Hospitals store and exchange images as DICOM. These files open in any clinical or research viewer (Horos, 3D Slicer, OsiriX, RadiAnt). This page reads the same files directly in your browser. Download any of them with the button above.</div>
+      <div class="note ai" style="margin-top:14px"><b>Want the 3-D version?</b> Our earlier <a data-link="viewerQuiz" target="_blank" rel="noopener">"real or reconstructed?" viewer</a> shows whole volumes instead of single slices.</div>
+      <div class="honest" style="margin-top:14px"><h3>Not a medical device</h3><ul><li>Research prototype on retrospective, public research data. Not for clinical use.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data/challenge.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+const KEY = JSON.parse(atob(window.CHALLENGE));
+/* ---- minimal DICOM reader: explicit VR little endian, uncompressed (the format of these files) ---- */
+function parseDicom(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), txt = (o, n) => String.fromCharCode(...u8.subarray(o, o + n)).replace(/[\0 ]+$/, '');
+  if (txt(128, 4) !== 'DICM') throw new Error('not a DICOM file');
+  const long = new Set(['OB', 'OW', 'OF', 'SQ', 'UT', 'UN', 'UC', 'UR', 'OD', 'OL']), t = {};
+  let i = 132, px = null;
+  while (i + 8 <= buf.byteLength) {
+    const g = dv.getUint16(i, true), e = dv.getUint16(i + 2, true), vr = txt(i + 4, 2);
+    let len, h; if (long.has(vr)) { len = dv.getUint32(i + 8, true); h = 12; } else { len = dv.getUint16(i + 6, true); h = 8; }
+    const o = i + h, k = ((g << 16) | e) >>> 0;
+    if (k === 0x7FE00010) { px = o; break; }
+    t[k] = vr === 'US' ? dv.getUint16(o, true) : txt(o, len);
+    i = o + len;
+  }
+  const rows = t[0x00280010], cols = t[0x00280011], bits = t[0x00280100], signed = t[0x00280103] === 1;
+  const n = rows * cols, d = new Float32Array(n);
+  for (let j = 0; j < n; j++) d[j] = bits === 16 ? (signed ? dv.getInt16(px + 2 * j, true) : dv.getUint16(px + 2 * j, true)) : u8[px + j];
+  const slope = parseFloat(t[0x00281053] || '1'), inter = parseFloat(t[0x00281052] || '0');
+  if (slope !== 1 || inter !== 0) for (let j = 0; j < n; j++) d[j] = d[j] * slope + inter;
+  return { rows, cols, data: d, wc: parseFloat(t[0x00281050]) || 2048, ww: parseFloat(t[0x00281051]) || 4096, spacing: (t[0x00280030] || '1\\1').split('\\').map(parseFloat),
+    thick: t[0x00180050], modality: t[0x00080060], desc: t[0x0008103E] || '', bits: t[0x00280101] };
+}
+const xhrBuf = u => new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('GET', u); x.responseType = 'arraybuffer'; x.onload = () => (x.status === 200 || x.status === 0) ? res(x.response) : rej(); x.onerror = rej; x.send(); });
+function render(cv, im, wc, ww) {
+  cv.width = im.cols; cv.height = im.rows;
+  const ctx = cv.getContext('2d'), out = ctx.createImageData(im.cols, im.rows), o = out.data, lo = wc - ww / 2;
+  for (let j = 0; j < im.data.length; j++) { const v = Math.max(0, Math.min(255, (im.data[j] - lo) / ww * 255)); o[4 * j] = o[4 * j + 1] = o[4 * j + 2] = v; o[4 * j + 3] = 255; }
+  ctx.putImageData(out, 0, 0);
+}
+/* ---- game state ---- */
+const ST = { set: 'brain', i: 0, cache: {}, guess: { brain: {}, knee: {} }, revealed: { brain: false, knee: false }, wc: 0, ww: 0, zoom: 1, px: 0, py: 0 };
+const cv = $('#cv'), stage = $('#stage');
+const item = () => KEY[ST.set][ST.i], url = (s, f) => `assets/dicom/${s}/${f}`;
+async function load(s, f) { const k = s + f; if (!ST.cache[k]) ST.cache[k] = xhrBuf(url(s, f)).then(parseDicom); return ST.cache[k]; }
+async function buildThumbs() {
+  const box = $('#thumbs'); box.innerHTML = KEY[ST.set].map((e, i) => `<button data-i="${i}" aria-label="Image ${i + 1}"><canvas></canvas><i>${i + 1}</i></button>`).join('');
+  KEY[ST.set].forEach(async (e, i) => { const im = await load(ST.set, e.file); render($(`[data-i="${i}"] canvas`, box), im, im.wc, im.ww); });
+  marks();
+}
+function marks() {
+  $$('#thumbs button').forEach((b, i) => { const g = ST.guess[ST.set][i]; b.classList.toggle('on', i === ST.i); b.classList.toggle('ok', g !== undefined && g === KEY[ST.set][i].ai); b.classList.toggle('no', g !== undefined && g !== KEY[ST.set][i].ai); });
+  $$('#thumbs button i').forEach((x, i) => x.textContent = (i + 1) + (ST.revealed[ST.set] ? (KEY[ST.set][i].ai ? ' AI' : ' real') : ''));
+  const all = ['brain', 'knee'].flatMap(s => Object.entries(ST.guess[s]).map(([i, g]) => g === KEY[s][i].ai));
+  $('#score').textContent = `${all.filter(Boolean).length} / ${all.length}`;
+}
+function draw() {
+  if (!ST.im) return;
+  render(cv, ST.im, ST.wc, ST.ww);
+  cv.style.transform = `translate(${ST.px}px, ${ST.py}px) scale(${ST.zoom})`;
+  const im = ST.im;
+  $('#hud-top').innerHTML = `${ST.set === 'brain' ? 'BRAIN' : 'KNEE'} · ${ST.i + 1}/10<br>${im.modality} · ${im.bits}-bit · ${im.cols}×${im.rows}`;
+  $('#hud-l').innerHTML = `W: ${Math.round(ST.ww)}  L: ${Math.round(ST.wc)}`;
+  $('#hud-r').innerHTML = `px ${im.spacing.join(' × ')} mm<br>zoom ${ST.zoom.toFixed(1)}×`;
+}
+async function show(i) {
+  ST.i = (i + 10) % 10; const e = item();
+  ST.im = await load(ST.set, e.file); ST.wc = ST.im.wc; ST.ww = ST.im.ww; ST.zoom = 1; ST.px = ST.py = 0;
+  $('#dl').href = url(ST.set, e.file); $('#dl').setAttribute('download', e.file);
+  verdict(); marks(); draw();
+}
+function verdict() {
+  const e = item(), g = ST.guess[ST.set][ST.i], st = $('#stamp');
+  $('#b-real').disabled = $('#b-ai').disabled = g !== undefined || ST.revealed[ST.set];
+  if (g === undefined && !ST.revealed[ST.set]) { st.className = 'g-stamp'; $('#verdict').innerHTML = `Image ${ST.i + 1} of 10. Real scan, or reconstructed by AI?`; return; }
+  st.className = 'g-stamp ' + (e.ai ? 'ai' : 'real'); st.textContent = e.ai ? 'AI-generated' : 'Real scan';
+  const right = g === e.ai, head = g === undefined ? (e.ai ? 'AI-generated.' : 'Real scan.') : right ? 'Correct.' : 'Not quite.';
+  $('#verdict').innerHTML = `<span class="big">${head}</span>` + (e.ai
+    ? `This slice was <b>never scanned</b>. IR3C rebuilt it from neighbours ${e.dist} slice away (1 in ${e.R} kept). Against the real slice: <b>${e.psnr.toFixed(1)} dB</b> PSNR, SSIM <b>${e.ssim.toFixed(3)}</b> (linear interpolation: ${e.lin_psnr.toFixed(1)} dB, ${e.lin_ssim.toFixed(3)}).`
+    : `This is a <b>real acquired slice</b> from a held-out test scan.`);
+}
+function guess(ai) { if (ST.guess[ST.set][ST.i] !== undefined) return; ST.guess[ST.set][ST.i] = ai; verdict(); marks(); setTimeout(() => { const nx = KEY[ST.set].findIndex((_, j) => ST.guess[ST.set][j] === undefined); if (nx >= 0) show(nx); }, 1600); }
+$('#b-real').onclick = () => guess(false); $('#b-ai').onclick = () => guess(true);
+$('#thumbs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) show(+b.dataset.i); });
+segCtrl($('#set'), async v => { ST.set = v; await buildThumbs(); show(0); });
+$('#reset').onclick = () => { ST.wc = ST.im.wc; ST.ww = ST.im.ww; ST.zoom = 1; ST.px = ST.py = 0; draw(); };
+$('#reveal').onclick = () => { ST.revealed[ST.set] = true; marks(); verdict(); };
+/* window/level drag, zoom, pan (shift-drag or two fingers) */
+let drag = null; const pts = new Map();
+stage.addEventListener('pointerdown', ev => { stage.setPointerCapture(ev.pointerId); pts.set(ev.pointerId, [ev.clientX, ev.clientY]); drag = { x: ev.clientX, y: ev.clientY, wc: ST.wc, ww: ST.ww, px: ST.px, py: ST.py, shift: ev.shiftKey || ev.button === 1 }; });
+stage.addEventListener('pointermove', ev => {
+  if (!drag || !pts.has(ev.pointerId)) return;
+  const prev = [...pts.values()]; pts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (pts.size === 2) { const now = [...pts.values()], d = (a) => Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (prev.length === 2) ST.zoom = Math.max(1, Math.min(6, ST.zoom * d(now) / d(prev))); draw(); return; }
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  if (drag.shift || ST.zoom > 1 && ev.pointerType !== 'mouse') { ST.px = drag.px + dx; ST.py = drag.py + dy; }
+  else { ST.ww = Math.max(16, drag.ww + dx * 12); ST.wc = drag.wc - dy * 8; }
+  draw();
+});
+const up = ev => { pts.delete(ev.pointerId); if (!pts.size) drag = null; };
+stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+stage.addEventListener('wheel', ev => { ev.preventDefault(); ST.zoom = Math.max(1, Math.min(6, ST.zoom * (ev.deltaY < 0 ? 1.12 : 1 / 1.12))); if (ST.zoom === 1) ST.px = ST.py = 0; draw(); }, { passive: false });
+stage.addEventListener('dblclick', () => $('#reset').click());
+document.addEventListener('keydown', ev => { if (ev.target.closest('input,select,textarea')) return; if (ev.key === 'ArrowRight') show(ST.i + 1); if (ev.key === 'ArrowLeft') show(ST.i - 1); });
+buildThumbs().then(() => show(0));
+</script>
+</body>
+</html>
