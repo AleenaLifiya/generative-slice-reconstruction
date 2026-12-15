@@ -11,11 +11,12 @@ const SITE = {
   reviewSite: 'https://aleenalifiya.github.io/mri_reconstruction_review/',
   reviewPaper: '',            // TODO: add the review paper link when it is public
   team: [
-    { name: 'Aleena Lifiya Jeffy', aff: 'University of Dubai · American University of Sharjah', ini: 'AJ' },
-    { name: 'Mohammed Q. Alkhatib', aff: 'University of Dubai', ini: 'MA' },
-    { name: 'Marouane Tliba', aff: 'Université Sorbonne Paris Nord, L2TI', ini: 'MT' },
-    { name: 'Aladine Chetouani', aff: 'Université Sorbonne Paris Nord, L2TI', ini: 'AC' },
     { name: 'Nour Aburaed', aff: 'University of Dubai', ini: 'NA' },
+    { name: 'Mohammed Q. Alkhatib', aff: 'University of Dubai', ini: 'MA' },
+    { name: 'Aladine Chetouani', aff: 'Université Sorbonne Paris Nord, L2TI', ini: 'AC' },
+    { name: 'Marouane Tliba', aff: 'Université Sorbonne Paris Nord, L2TI', ini: 'MT' },
+    { name: 'Dr. Ulas Bagci', aff: 'Northwestern University', ini: 'UB' },
+    { name: 'Aleena Lifiya Jeffy', aff: 'University of Dubai · American University of Sharjah', ini: 'AJ' },
   ],
   // Order = research journey. status/venue are shown on cards, headers and the progress page.
   projects: [
@@ -61,9 +62,10 @@ function buildNav() {
       <ul>
         <li><a class="l ${page === 'home' ? 'on' : ''}" href="${A('index.html')}">Overview</a></li>
         <li class="has-drop"><button class="l ${SITE.projects.some(p => p.id === page) ? 'on' : ''}" data-drop>Projects ▾</button><div class="drop">${projLinks}</div></li>
+        <li><a class="l ${page === 'results' ? 'on' : ''}" href="${A('results.html')}">Results</a></li>
         <li><a class="l ${page === 'progress' ? 'on' : ''}" href="${A('progress.html')}">Progress</a></li>
         <li><a class="l ${page === 'realorai' ? 'on' : ''}" href="${A('realorai.html')}">Real or AI?</a></li>
-        <li><a class="l ${page === 'team' ? 'on' : ''}" href="${A('index.html#team')}">Team</a></li>
+        <li><a class="l ${page === 'team' ? 'on' : ''}" href="${A('team.html')}">Team</a></li>
         <li><a class="l cta" href="${A('explore.html')}">Explore scans</a></li>
       </ul>
     </div>`);
@@ -77,14 +79,16 @@ function buildNav() {
     <div class="wrap">
       <div>
         <div class="brand" style="color:var(--ivory)">${LOGO.replace(/#2b2622/g, '#f3efe8')}<span>${SITE.title}<small style="color:#8f867c">${SITE.subtitle}</small></span></div>
-        <p style="margin-top:14px">A research programme at the University of Dubai with Université Sorbonne Paris Nord and the American University of Sharjah: scan fewer MRI slices, and let AI rebuild the rest — faithfully, quickly, and with a warning where it is unsure.</p>
+        <p style="margin-top:14px">A research programme at the University of Dubai with Université Sorbonne Paris Nord: scan fewer MRI slices, and let AI rebuild the rest — faithfully, quickly, and with a warning where it is unsure.</p>
         <p class="small">Contact: <a style="display:inline" href="mailto:${SITE.email}">${SITE.email}</a></p>
       </div>
       <div><h4>Projects</h4>${SITE.projects.map(p => `<a href="${A(p.href)}">${p.n}. ${p.tag}</a>`).join('')}</div>
       <div><h4>Explore</h4>
         <a href="${A('explore.html')}">Interactive scan explorer</a>
         <a href="${A('realorai.html')}">Real or AI? DICOM challenge</a>
+        <a href="${A('results.html')}">Results</a>
         <a href="${A('progress.html')}">Progress &amp; timeline</a>
+        <a href="${A('team.html')}">Team</a>
         <a href="${SITE.viewerQuiz}" target="_blank" rel="noopener">Real or reconstructed? (quiz)</a>
         <a href="${SITE.reviewSite}" target="_blank" rel="noopener">Review paper website</a>
       </div>

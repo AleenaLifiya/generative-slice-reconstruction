@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results</title>
+<meta name="description" content="Headline results of the Generative Slice Reconstruction programme: robustness to slice loss, speed, downstream segmentation and uncertainty.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="results" data-root="">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Overview</a> / Results</div>
+    <h1>What we found — <em>in numbers</em></h1>
+    <p class="lede">The headline results of the programme, the questions they answer, and their limits.</p>
+  </div>
+</header>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Key findings</div><h2>Robust where real scans go wrong</h2>
+      <p>Measured on held-out test scans from three datasets: brain tumour (BraTS, 88 patients), healthy brain (IXI, 100) and knee (OAI-ZIB, 103). PSNR (in decibels) measures how close a reconstruction is to the real scan: higher is better.</p></div>
+    <div class="grid g4 rv">
+      <div class="stat ai"><div class="n">+0.8–3.2<small>dB</small></div><p>over the best competitor when 20–30% of slices are discarded for motion</p></div>
+      <div class="stat ai"><div class="n">+0.9–3.9<small>dB</small></div><p>over every competitor on six irregular slice patterns</p></div>
+      <div class="stat"><div class="n">0.26<small>s</small></div><p>per 3-D scan, one network for every pattern — 5 to 55× faster than deep-learning baselines</p></div>
+      <div class="stat"><div class="n">94–95<small>%</small></div><p>of tumour scans: segmentation closest to the full-scan result after 30% of slices were lost</p></div>
+    </div>
+    <div class="split wide-l" style="margin-top:28px;align-items:stretch">
+      <div class="chart rv" data-chart="rejection">
+        <h3>The more slices lost to motion, the wider our lead: <span class="ai lead-n"></span></h3>
+        <p class="cap">Mean PSNR on held-out test scans. Hover the points. Choose the dataset, how slices are lost, and how many were scanned to begin with.</p>
+        <div class="ctrls">
+          <div class="seg" data-ctrl="ds"><button class="on" data-v="BraTS-GLI">Brain tumour</button><button data-v="IXI-tiny">Healthy brain</button><button data-v="OAIZIB">Knee</button></div>
+          <div class="seg" data-ctrl="pat"><button class="on" data-v="burst">Bursts</button><button data-v="random">Random</button></div>
+          <div class="seg" data-ctrl="R"><button data-v="2">1 in 2</button><button class="on" data-v="4">1 in 4</button></div>
+        </div>
+        <div class="plot"></div>
+      </div>
+      <div class="honest rv">
+        <h3>Limitations and lessons</h3>
+        <ul>
+          <li><b>Regular, dense sampling.</b> When every second slice is kept at even spacing, the best deep-learning baseline (SAINT) is still more accurate. Our model leads once slices are irregular or discarded.</li>
+          <li><b>Generation vs correction.</b> Generating slices from scratch can invent anatomy; correcting interpolation keeps results close to the acquired data.</li>
+          <li><b>Uncertainty must know the geometry.</b> Uncertainty calibrated on regular scans under-covers irregular gaps.</li>
+          <li><b>Image scores are not diagnoses.</b> PSNR and SSIM measure fidelity, not diagnostic value. Next: blinded radiologist reading, and prospective fast scans.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Six questions, six answers</div><h2>What each study answered</h2></div>
+    <div class="grid g3">
+        <a class="card qa rv" href="projects/icspis.html"><div class="eyebrow">Question 1</div><h3>How far can classical interpolation go on its own?</h3><p>A strong, fast baseline, but no classical method recovers tissue structure at high sparsity.</p><span class="go">Details →</span></a>
+        <a class="card qa rv" href="projects/euvip.html"><div class="eyebrow">Question 2</div><h3>Can generative AI create missing slices faithfully?</h3><p>Partly: neighbour-conditioned diffusion helps where it is weakest, but pure generation stays far from the real scan.</p><span class="go">Details →</span></a>
+        <a class="card qa rv" href="projects/ir3c.html"><div class="eyebrow">Question 3</div><h3>Does it still work when slices are irregular or discarded for motion?</h3><p>Yes, with IR3C: +0.9 to 3.9 dB on irregular patterns and +0.8 to 3.2 dB at 20–30% rejection.</p><span class="go">Details →</span></a>
+        <a class="card qa rv" href="projects/isbi.html"><div class="eyebrow">Question 4</div><h3>Can the AI tell us where it is unsure?</h3><p>Only if it knows the gap geometry: without it, 90% intervals cover as little as 49% on clustered gaps.</p><span class="go">Details →</span></a>
+        <a class="card qa rv" href="projects/ir3c.html"><div class="eyebrow">Question 5</div><h3>Can other AI tools use the rebuilt scans?</h3><p>Yes: after 30% slice loss, IR3C best preserves the full-scan tumour segmentation in 94–95% of volumes.</p><span class="go">Details →</span></a>
+        <a class="card qa rv" href="projects/review.html"><div class="eyebrow">Question 6</div><h3>What does the published evidence support?</h3><p>Learned reconstructions are conditional estimates; only 16% of 183 studies test a really degraded input.</p><span class="go">Details →</span></a>
+    </div>
+  </div>
+</section>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -373,3 +373,24 @@ footer.f .fine { grid-column: 1 / -1; border-top: 1px solid #3a342e; padding-top
 .fig.narrow { max-width: 860px; margin-left: auto; margin-right: auto; }
 .status-row .pill { justify-self: end; } @media (max-width: 760px) { .status-row .pill { justify-self: start; } }
 @media (max-width: 640px) { .swipe .lab, .v-tag { font-size: .6rem; padding: 4px 7px; letter-spacing: .03em; } }
+
+.card.qa { display: flex; flex-direction: column; gap: 8px; text-decoration: none; transition: transform .2s, border-color .2s; }
+.card.qa:hover { transform: translateY(-2px); border-color: var(--stone); color: var(--ink); }
+.card.qa h3 { margin: 0; }
+.card.qa .go { margin-top: auto; font-weight: 600; font-size: .86rem; color: var(--ai); }
+/* tighter mobile rhythm */
+@media (max-width: 640px) {
+  section.s { padding: 56px 0; } section.s.tight { padding: 40px 0; }
+  .sh { margin-bottom: 26px; } .jcard { padding: 18px; } .jcard h3 { font-size: 1.2rem; }
+  .jvis.c3 img, .jvis.c2 img { aspect-ratio: 4 / 3; }
+  .phead .wrap { padding-top: 40px; padding-bottom: 36px; }
+}
+@media (max-width: 640px) {
+  .jcard > div > p { display: none; }
+  .jcard .grid.g3 { grid-template-columns: repeat(3, 1fr); }
+  .jcard .grid.g3 .stat .n { font-size: 1.4rem !important; }
+  .grid.g4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid.g4 .stat { padding: 14px; } .grid.g4 .stat .n { font-size: 1.55rem; } .grid.g4 .stat p { font-size: .78rem; }
+  .icon-card { grid-template-columns: 36px 1fr; gap: 12px; padding: 16px; } .icon-card svg { width: 36px; height: 36px; }
+}
+@media (min-width: 921px) and (max-width: 1120px) { .brand small { display: none; } .nav a.l, .nav button.l { padding: 8px 9px; font-size: .88rem; } }
