@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan Explorer</title>
+<meta name="description" content="Interactively explore 3-D MRI reconstructions: scanned slices, linear interpolation, our model and the real scan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="explore" data-root="">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Overview</a> / Scan explorer</div>
+    <h1>Look inside the scans: <em>what was scanned, and what the AI rebuilt</em></h1>
+    <p class="lede">Each scan below is a held-out test subject the model never saw. We removed slices on purpose, kept 1 in every 2, 4 or 8, and asked each method to rebuild the rest. Because the full scan exists, you can check every reconstructed slice against reality.</p>
+  </div>
+</header>
+
+<section class="s tight" style="background:var(--dark)">
+  <div class="wrap">
+    <div class="viewer" data-view="inplane" data-compare="linear|ours"></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">How to read it</div><h2>A short guide</h2></div>
+    <div class="grid g3">
+      <div class="card"><h3>Across slices vs one slice</h3><p><b>Across slices</b> cuts through the stack, so you see the gaps between scanned slices. Staircase steps and blur show up here. <b>One slice</b> shows a single image in the scan plane; use the slider to land on a slice that was never scanned.</p></div>
+      <div class="card"><h3>Four versions of every scan</h3><p><b>Scanned:</b> only the slices kept (black = missing). <b>Linear:</b> simple blending between neighbours. <b style="color:var(--ai)">Our model:</b> interpolation plus a learned 3-D correction. <b>Real:</b> the full scan, for reference.</p></div>
+      <div class="card"><h3>Error map</h3><p>Shows the absolute difference to the real scan, from dark (no error) to bright yellow (large error). Scanned slices have zero error by construction: every method keeps them exactly.</p></div>
+    </div>
+    <div class="note" style="margin-top:24px"><b>About these cases.</b> Seven subjects from the radiologist-review export, drawn at random from each dataset's test split before any reconstruction was computed. We picked one per dataset and slice-reduction factor (the brain-tumour case at 1 in 4 is the best-scoring example also used on our poster). Brain-tumour (BraTS) scans were originally acquired with thick slices, so even the real scan looks stepped across slices. Knee volumes are shown at half in-plane resolution to keep downloads small. Volumes are 8-bit, windowed at the real scan's 99.5th percentile. Uniform sampling only; the irregular-pattern results are on the <a href="projects/ir3c.html">IR3C page</a>.</div>
+    <div class="center" style="margin-top:28px"><a class="btn dark" data-link="viewerQuiz" target="_blank" rel="noopener">Test your eye: real or reconstructed? →</a></div>
+  </div>
+</section>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

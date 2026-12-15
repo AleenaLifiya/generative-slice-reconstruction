@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertainty Under Irregular Gaps</title>
+<meta name="description" content="ISBI: does calibrated voxel-wise uncertainty transfer from regular to irregular slice sampling in through-plane MRI reconstruction?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-page="isbi" data-root="../">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Overview</a> / Projects / Uncertainty</div>
+    <h1>Different gaps, different maps? <em>Can the AI tell us where it is unsure?</em></h1>
+    <p class="lede">A reconstruction is only safe to use if its uncertainty map can be trusted. Uncertainty is usually calibrated on neatly spaced slices. We asked what happens to that promise when the same number of slices sits at irregular positions — exactly what slice rejection produces.</p>
+    <div class="meta-row" data-meta></div>
+    <p class="paper-title"><b>Paper</b>Different Gaps, Different Maps? Transfer of Calibrated Uncertainty from Regular to Irregular Slice Sampling in Through-Plane MRI Reconstruction</p>
+  </div>
+</header>
+
+<section class="s">
+  <div class="wrap split wide-l">
+    <div class="prose rv">
+      <div class="eyebrow">The promise being tested</div>
+      <h2 style="font-size:2rem;margin:10px 0 14px">"The true value lies in this range 90% of the time"</h2>
+      <p>A calibrated 90% interval should contain the real pixel value for 90% of pixels. We calibrated every method on <b>uniform</b> sampling only, then tested on three layouts with the same number of kept slices: <b>uniform</b>, <b>jittered</b> and <b>clustered</b> (long gaps).</p>
+      <h3>What we compared</h3>
+      <ul>
+        <li><b>Three reconstructions:</b> SAINT (needs slices regridded), ArSSR (queries slices at their true positions) and linear interpolation. "-P" marks our probabilistic versions.</li>
+        <li><b>Two kinds of uncertainty:</b> <i>learned</i> (Monte-Carlo dropout plus a predicted spread) and <i>post hoc</i> (a small error model fitted on top of any frozen reconstruction).</li>
+        <li><b>With or without gap geometry:</b> distance to the nearest kept slice, gap length, relative position — the information a model needs to know a gap is long.</li>
+        <li><b>Data:</b> BraTS 2023 glioma FLAIR (51 test patients) and IXI-tiny T1 (60), at 4- and 8-fold slice reduction; three fine-tuning seeds.</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <div class="grid g2" style="gap:12px">
+        <div class="stat"><div class="n">90<small>%</small></div><p>promised coverage</p></div>
+        <div class="stat ai"><div class="n">49<small>%</small></div><p>worst case on clustered gaps, without geometry</p></div>
+        <div class="stat"><div class="n">78–92<small>%</small></div><p>post hoc + geometry, at 4-fold</p></div>
+        <div class="stat"><div class="n">55–86<small>%</small></div><p>learned + geometry: still under-covers</p></div>
+      </div>
+      <div class="note" style="margin-top:14px"><b>Code and full metrics</b> (interval score, AUSE/MAE, UCE for every method, dataset and factor): <a href="https://github.com/AleenaLifiya/uncertainty_transfer" target="_blank" rel="noopener">github.com/AleenaLifiya/uncertainty_transfer</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Interactive result</div><h2>Watch coverage fall as the gaps cluster</h2>
+      <p>Each group shows coverage of the 90% interval on uniform, jittered and clustered test sampling. The dashed line is the promise. Toggle the gap geometry to see what knowing the gap does.</p></div>
+    <div class="chart rv" id="cov">
+      <div class="ctrls">
+        <div class="seg" data-c="ds"><button class="on" data-v="brats">BraTS FLAIR</button><button data-v="ixi">IXI-tiny T1</button></div>
+        <div class="seg" data-c="f"><button class="on" data-v="0">4-fold</button><button data-v="1">8-fold</button></div>
+        <div class="seg" data-c="g"><button class="on" data-v="0">Without geometry</button><button data-v="1">+ gap geometry</button></div>
+      </div>
+      <div class="legend" style="margin:8px 0 4px"><span><i style="background:#6d7f8c"></i>uniform</span><span><i style="background:#b5a07a"></i>jittered</span><span><i style="background:#c0662f"></i>clustered</span></div>
+      <div class="plot"></div>
+      <p class="cap" style="margin-top:8px">Mean over three seeds (linear interpolation has no seed). All intervals calibrated on uniform sampling only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Method</div><h2>Three ways to attach uncertainty</h2></div>
+    <figure class="fig rv"><img class="zoomable" src="../assets/img/isbi_method.webp" alt="Method overview: SAINT-P, ArSSR-P and post-hoc uncertainty, with and without gap geometry">
+      <figcaption>SAINT-P (slices regridded), ArSSR-P (slices at true positions) and a post-hoc error model on any frozen reconstruction; dashed blue = the gap-geometry inputs. Right: 90% interval width without and with geometry. Click to enlarge.</figcaption></figure>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">What it looks like</div><h2>Clustered input: errors, intervals and a line profile</h2>
+      <p>Long gaps (shaded) are exactly where errors grow. Without geometry the intervals stay narrow there; with geometry, the post-hoc band widens to cover the truth.</p></div>
+    <figure class="fig rv"><img class="zoomable" src="../assets/img/isbi_qualitative.webp" alt="Qualitative uncertainty comparison on clustered sampling">
+      <figcaption style="color:#a39b91">BraTS FLAIR, clustered input. Reconstructions, absolute error, 90% interval widths with coverage, and intensity along the dashed line. Click to enlarge.</figcaption></figure>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap split" style="align-items:start">
+    <div class="rv">
+      <div class="eyebrow">What we found</div>
+      <h2 style="font-size:2rem;margin:10px 0 16px">Calibration does not transfer — unless the model knows the gaps</h2>
+      <div class="found"><b>Calibrated on regular sampling, intervals collapse on clustered gaps:</b> as little as 49% coverage instead of 90%.</div>
+      <div class="found"><b>Geometry is the fix for post-hoc uncertainty:</b> at 4-fold, adding gap geometry raised coverage by 6–23 percentage points, to 78–92%.</div>
+      <div class="found"><b>Learned uncertainty gains less</b> and still under-covers (55–86%): a network that regrids slices cannot see how long a gap really is.</div>
+    </div>
+    <div class="rv">
+      <div class="honest">
+        <h3>Limitations</h3>
+        <ul>
+          <li>Two datasets and two factors; simulated slice removal on retrospective scans.</li>
+          <li>Coverage is a voxel-wise average; it does not guarantee calibration inside small lesions.</li>
+          <li>Our own model, IR3C, was deliberately excluded so the study tests established architectures.</li>
+        </ul>
+      </div>
+      <div class="note ai" style="margin-top:16px"><b>Why it matters.</b> Any clinical uncertainty map for sparse or motion-corrupted scans must be told the slice geometry, or it will be over-confident exactly where the gaps are largest.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s tight alt"><div class="wrap"><div class="pn" data-prevnext></div></div></section>
+<script src="../assets/js/site.js"></script>
+<script>
+// Table 1 of the paper: coverage (%) [uniform, jittered, clustered] for x4 / x8
+const C = {
+  brats: { 'SAINT-P learned': [[87, 82, 64], [88, 83, 69]], 'SAINT-P learned+g': [[87, 83, 75], [88, 84, 85]], 'SAINT-P post hoc': [[87, 80, 59], [89, 81, 64]], 'SAINT-P post hoc+g': [[87, 82, 82], [89, 84, 88]],
+           'ArSSR-P learned': [[92, 90, 63], [91, 88, 49]], 'ArSSR-P learned+g': [[93, 90, 68], [91, 89, 55]], 'ArSSR-P post hoc': [[88, 87, 74], [88, 87, 76]], 'ArSSR-P post hoc+g': [[88, 87, 84], [88, 88, 86]],
+           'Linear post hoc': [[88, 86, 74], [89, 87, 78]], 'Linear post hoc+g': [[88, 88, 90], [89, 89, 93]] },
+  ixi: { 'SAINT-P learned': [[91, 85, 67], [91, 84, 71]], 'SAINT-P learned+g': [[91, 86, 81], [91, 85, 86]], 'SAINT-P post hoc': [[91, 82, 61], [91, 82, 66]], 'SAINT-P post hoc+g': [[91, 85, 78], [91, 84, 84]],
+         'ArSSR-P learned': [[90, 89, 75], [90, 88, 74]], 'ArSSR-P learned+g': [[91, 90, 79], [91, 89, 79]], 'ArSSR-P post hoc': [[91, 90, 81], [91, 90, 81]], 'ArSSR-P post hoc+g': [[91, 91, 87], [91, 90, 87]],
+         'Linear post hoc': [[91, 90, 79], [91, 90, 84]], 'Linear post hoc+g': [[91, 91, 92], [91, 92, 94]] } };
+const ROWS = ['SAINT-P learned', 'SAINT-P post hoc', 'ArSSR-P learned', 'ArSSR-P post hoc', 'Linear post hoc'];
+const st = { ds: 'brats', f: 0, g: 0 }, cols = ['#6d7f8c', '#b5a07a', '#c0662f'], lab = ['uniform', 'jittered', 'clustered'];
+function draw() {
+  const box = $('#cov .plot'); box.innerHTML = '';
+  const w = Math.max(360, Math.min(900, box.clientWidth)), L = 150, R = 40, rowH = 58, Tp = 10, h = Tp + ROWS.length * rowH + 30, lo = 40, hi = 100;
+  const X = v => L + (v - lo) / (hi - lo) * (w - L - R);
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  let html = '';
+  for (let v = 40; v <= 100; v += 10) html += `<line x1="${X(v)}" x2="${X(v)}" y1="${Tp}" y2="${Tp + ROWS.length * rowH}" stroke="#e6dfd4"/><text x="${X(v)}" y="${Tp + ROWS.length * rowH + 16}" text-anchor="middle" font-size="11.5" fill="#8b8279">${v}%</text>`;
+  ROWS.forEach((r, i) => {
+    const key = r + (st.g ? '+g' : ''), v = C[st.ds][key][st.f], y = Tp + i * rowH;
+    html += `<text x="${L - 10}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="12.5" font-weight="600" fill="#2b2622">${r}${st.g ? ' + geom.' : ''}</text>`;
+    v.forEach((c, j) => { const yy = y + 6 + j * 15;
+      html += `<rect class="cb" data-t="${r}${st.g ? ' + geometry' : ''} · ${lab[j]}: <b>${c}%</b>" x="${L}" y="${yy}" width="${X(c) - L}" height="12" rx="3" fill="${cols[j]}" style="transition:width .5s"/>`;
+      if (j === 2) html += `<text x="${X(c) + 5}" y="${yy + 10}" font-size="11.5" font-weight="700" fill="${c < 80 ? '#a9493a' : '#2b2622'}">${c}%</text>`; });
+  });
+  html += `<line x1="${X(90)}" x2="${X(90)}" y1="${Tp - 6}" y2="${Tp + ROWS.length * rowH}" stroke="#2b2622" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${X(90) + 4}" y="${Tp + 2}" font-size="11" font-weight="600" fill="#2b2622">promised 90%</text>`;
+  s.innerHTML = html; box.append(s);
+  $$('.cb', s).forEach(b => { b.addEventListener('mousemove', e => { const t = $('.tip') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'tip' })); t.innerHTML = b.dataset.t; t.style.display = 'block'; t.style.left = e.clientX + 14 + 'px'; t.style.top = e.clientY + 14 + 'px'; }); b.addEventListener('mouseleave', () => { const t = $('.tip'); if (t) t.style.display = 'none'; }); });
+}
+$$('#cov [data-c]').forEach(c => segCtrl(c, v => { st[c.dataset.c] = isNaN(+v) ? v : +v; draw(); }));
+draw();
+</script>
+</body>
+</html>

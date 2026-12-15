@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR3C: Anchor, then Correct</title>
+<meta name="description" content="IR3C: interpolation-anchored residual 3-D correction for robust missing-slice MRI reconstruction under irregular slice sampling.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-page="ir3c" data-root="../">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Overview</a> / Projects / Our model</div>
+    <h1>IR3C: <em>anchor, then correct</em> — robust to any slice pattern</h1>
+    <p class="lede">Real scans rarely keep a neat "every R-th slice". Slices are spaced irregularly across protocols, and slices ruined by motion are thrown away after quality control. IR3C is one fast 3-D network that reconstructs the missing slices for <b style="color:var(--ivory)">any</b> set of kept slices — on brain-tumour, healthy-brain and knee MRI.</p>
+    <div class="meta-row" data-meta></div>
+    <p class="paper-title"><b>Journal manuscript</b>Anchor, then correct: robust missing-slice MRI reconstruction under irregular slice sampling</p>
+  </div>
+</header>
+
+<!-- headline numbers -->
+<section class="s tight">
+  <div class="wrap">
+    <div class="grid g4 rv">
+      <div class="stat ai"><div class="n">+0.9–3.9<small>dB</small></div><p>over every comparator on six irregular slice-pattern families</p></div>
+      <div class="stat ai"><div class="n">+0.8–3.2<small>dB</small></div><p>over the best competitor when 20–30% of acquired slices are rejected</p></div>
+      <div class="stat"><div class="n">0.26<small>s</small></div><p>per 3-D volume; one network for all factors and patterns</p></div>
+      <div class="stat"><div class="n">4.75<small>M</small></div><p>parameters; 0.44 TFLOPs per volume (SAINT: 19–54)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- pattern playground -->
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">The problem</div><h2>Which slices were kept? It changes everything.</h2>
+      <p>We define seven families of slice patterns, from perfectly uniform to long clustered gaps. Pick one to see a typical draw (black = scanned) and how every method scores on that family in our test sets.</p></div>
+    <div class="split wide-r" style="align-items:start">
+      <div class="rv">
+        <div class="fam-list" id="fams"></div>
+        <div class="ctrls" style="margin-top:14px">
+          <div class="seg" id="fam-ds"><button class="on" data-v="BraTS-GLI">Brain tumour</button><button data-v="IXI-tiny">Healthy brain</button><button data-v="OAIZIB">Knee</button></div>
+        </div>
+        <p class="small muted">Patterns are illustrative draws at 1 in 4 over 153 slices; scores are pooled over 1 in 2, 4 and 8.</p>
+      </div>
+      <div class="chart rv">
+        <h3 id="fam-title"></h3>
+        <p class="cap">Mean PSNR on held-out test volumes (dB). Hover a bar.</p>
+        <div class="plot" id="fam-plot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- method -->
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">The method</div><h2>Three ingredients, and why each matters</h2>
+      <p>IR3C is a 3-D U-Net that receives the sparse volume, its linear interpolation and four "where are the gaps" profiles computed from the mask alone. It outputs a bounded correction that is added to the interpolation on the missing slices only. Acquired slices are copied back unchanged.</p></div>
+    <figure class="fig rv"><img class="zoomable" src="../assets/img/ir3c_architecture.webp" alt="IR3C architecture: inputs, residual 3-D U-Net, composition">
+      <figcaption><b>IR3C architecture.</b> (a) Inputs: sparse volume, linear interpolation, and positional profiles from the mask. (b) Residual 3-D U-Net (4.7 M parameters) with a zero-initialised head. (c) Composition: bounded correction on missing slices, clip, then acquired slices restored exactly. Click to enlarge.</figcaption></figure>
+    <div class="grid g3 rv" style="margin-top:28px">
+      <div class="card"><div class="eyebrow">1 · Linear anchor</div><h3 style="margin-top:6px">Start from interpolation</h3><p>The network never has to rebuild anatomy from scratch. <b>Removing the anchor costs 1.7 dB.</b></p></div>
+      <div class="card"><div class="eyebrow">2 · Zero-initialised, bounded correction</div><h3 style="margin-top:6px">Begin at "do no harm"</h3><p>At the start of training the output equals interpolation; the correction is bounded by a tanh. <b>A non-zero initial correction costs 0.9 dB.</b></p></div>
+      <div class="card"><div class="eyebrow">3 · Train across patterns</div><h3 style="margin-top:6px">One model, every pattern</h3><p>Trained on factors 2, 4 and 8 and six irregular families at once. <b>Leaving a family out costs at most 0.08 dB</b>, except for long clustered gaps.</p></div>
+    </div>
+    <p class="small muted rv" style="margin-top:14px">Ablations were run on all three datasets. The conclusion of the paper: anchoring on interpolation and training across slice patterns — rather than a new architecture — make missing-slice reconstruction robust to the slice pattern.</p>
+  </div>
+</section>
+
+<!-- results: rejection -->
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Result 1 · Motion</div><h2>When slices are thrown away for motion</h2>
+      <p>Start from a uniform scan, then reject 10–30% of the acquired slices, either at random or in bursts (as real motion does). Lines show mean PSNR; hover for values.</p></div>
+    <div class="chart rv" data-chart="rejection" data-detail>
+      <div class="ctrls">
+        <div class="seg" data-ctrl="ds"><button class="on" data-v="BraTS-GLI">Brain tumour (88)</button><button data-v="IXI-tiny">Healthy brain (100)</button><button data-v="OAIZIB">Knee (103)</button></div>
+        <div class="seg" data-ctrl="pat"><button class="on" data-v="burst">Bursts</button><button data-v="random">Random</button></div>
+        <div class="seg" data-ctrl="R"><button data-v="2">1 in 2</button><button class="on" data-v="4">1 in 4</button></div>
+      </div>
+      <h3>Lead over the best competitor at 30% rejected: <span class="ai lead-n"></span></h3><p class="cap">Mean PSNR (dB) on held-out test volumes. SAINT and I³Net shown with imputation onto their regular grid; the lead is computed against every competitor variant.</p>
+      <div class="plot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- results: uniform -->
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Result 2 · The classic setting</div><h2>Uniform sampling: where we win, and where we do not</h2>
+      <p>On the textbook "keep every R-th slice" task, SAINT — a strong specialist for uniform grids — is more accurate at 1 in 2. IR3C leads at 1 in 8 on all three datasets, in every single test volume.</p></div>
+    <div class="chart rv" id="uni">
+      <div class="ctrls">
+        <div class="seg" data-c="ds"><button class="on" data-v="BraTS-GLI">Brain tumour</button><button data-v="IXI-tiny">Healthy brain</button><button data-v="OAIZIB">Knee</button></div>
+        <div class="seg" data-c="m"><button class="on" data-v="psnr">PSNR</button><button data-v="ssim">SSIM</button></div>
+      </div>
+      <p class="cap">Mean over test volumes. Hover the points.</p>
+      <div class="plot"></div>
+      <div class="tbl-wrap" style="margin-top:12px"><table class="t" id="uni-fav"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- qualitative -->
+<section class="s dark">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">What it looks like</div><h2>Explore a reconstruction yourself</h2>
+      <p>Brain tumour, 1 in 4 slices kept. Swipe between linear interpolation and IR3C, scroll through the volume, or switch on the error map. More cases in the <a href="../explore.html" style="color:var(--ai-light)">scan explorer</a>.</p></div>
+    <div class="viewer rv" data-lazy data-cases="brats_case_06,brats_case_09,knee_case_07,ixi_case_08" data-view="inplane" data-compare="linear|ours"></div>
+    <figure class="fig rv" style="margin-top:36px"><img class="zoomable" src="../assets/img/ir3c_qualitative.webp" alt="Qualitative comparison of all methods">
+      <figcaption style="color:#a39b91">From the paper: a brain-tumour test volume at 1 in 4 kept, uniform (top) and with 30% of slices rejected in bursts (bottom), with error maps for every method. Click to enlarge.</figcaption></figure>
+  </div>
+</section>
+
+<!-- speed + downstream -->
+<section class="s">
+  <div class="wrap split" style="align-items:start">
+    <div class="chart rv" id="cost">
+      <h3>Fast enough for the scanner console</h3>
+      <p class="cap">Seconds per 3-D volume (log scale). One IR3C network serves every factor; the comparators need one model per factor.</p>
+      <div class="ctrls"><div class="seg" data-c="r"><button data-v="0">1 in 2</button><button class="on" data-v="1">1 in 4</button><button data-v="2">1 in 8</button></div></div>
+      <div class="plot"></div>
+    </div>
+    <div class="rv">
+      <div class="eyebrow">Result 3 · Downstream</div>
+      <h2 style="font-size:1.8rem;margin:10px 0 12px">Does a tumour-segmentation AI still work?</h2>
+      <p class="muted">We gave reconstructed scans to a tumour-segmentation network trained on complete scans and compared its output to its output on the complete scan. After 30% of slices were rejected, IR3C best preserved the full-scan segmentation in <b style="color:var(--ink)">94–95% of test volumes</b>.</p>
+      <div class="fig3" style="margin-top:14px">
+        <figure><img src="../assets/img/seg_full_seg.webp" alt=""><figcaption>Complete scan</figcaption></figure>
+        <figure><img src="../assets/img/seg_lin_seg.webp" alt=""><figcaption>Linear</figcaption></figure>
+        <figure><img src="../assets/img/seg_ir3c_seg.webp" alt=""><figcaption class="ai">IR3C</figcaption></figure>
+      </div>
+      <p class="small muted" style="margin-top:8px">Necrotic core (blue), oedema (green), enhancing tumour (yellow).</p>
+    </div>
+  </div>
+</section>
+
+<!-- generalisation + UQ -->
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Beyond the paper's headline</div><h2>Three datasets, one recipe — and a sense of doubt</h2></div>
+    <div class="grid g3 rv">
+      <div class="card"><h3>Brain tumour → healthy brain → knee</h3><p>Trained on BraTS 2023 glioma FLAIR (1,251 volumes), then fine-tuned to IXI T1 and OAI-ZIB 3-D DESS knee. Same recipe, same gains: on the knee, IR3C beats linear interpolation by 1.5–2.7 dB on uniform sampling.</p></div>
+      <div class="card"><h3>A probabilistic version</h3><p>With a second output head, IR3C also predicts a per-voxel uncertainty with almost no loss in accuracy. The uncertainty flags the largest errors well (AUROC 0.89–0.94). Whether such uncertainty survives irregular gaps is the subject of <a href="isbi.html">our ISBI study</a>.</p></div>
+      <div class="card"><h3>Checked by people, not only metrics</h3><p>We exported blinded and unblinded volumes for a radiologist reading study, and built a public <a data-link="viewerQuiz" target="_blank" rel="noopener">"real or reconstructed?"</a> viewer.</p></div>
+    </div>
+    <div class="fig4 rv" style="margin-top:22px">
+      <figure><img src="../assets/img/uq_case_004_gt.webp" alt=""><figcaption>Real</figcaption></figure>
+      <figure><img src="../assets/img/uq_case_004_recon.webp" alt=""><figcaption class="ai">Reconstruction</figcaption></figure>
+      <figure><img src="../assets/img/uq_case_004_err.webp" alt=""><figcaption>Actual error</figcaption></figure>
+      <figure><img src="../assets/img/uq_case_004_std.webp" alt=""><figcaption class="ai">Predicted uncertainty</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- limitations -->
+<section class="s">
+  <div class="wrap split" style="align-items:start">
+    <div class="honest rv">
+      <h3>Limitations</h3>
+      <ul>
+        <li><b>Uniform 1 in 2:</b> SAINT achieves a higher PSNR than IR3C on all three datasets.</li>
+        <li><b>Long clustered gaps</b> remain the hardest case: leaving that family out of training costs 1.4 dB at 1 in 8.</li>
+        <li><b>Retrospective simulation.</b> Slices are removed from fully sampled scans; BraTS volumes were themselves acquired with thick slices. Prospective fast scans are the next test.</li>
+        <li><b>Fidelity is not diagnosis.</b> PSNR/SSIM and segmentation agreement are proxies; a blinded radiologist reading is planned.</li>
+        <li>Training-time early stopping used a small validation set; final checkpoints were selected on 122 validation volumes.</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <div class="eyebrow">Data</div>
+      <div class="tbl-wrap" style="margin-top:10px">
+        <table class="t">
+          <thead><tr><th>Dataset</th><th>Anatomy</th><th>Train</th><th>Test</th></tr></thead>
+          <tbody>
+            <tr><td>BraTS-GLI 2023</td><td>Brain tumour, T2-FLAIR</td><td>1251</td><td>88</td></tr>
+            <tr><td>OAI-ZIB</td><td>Knee, 3-D DESS</td><td>374</td><td>103</td></tr>
+            <tr><td>IXI-tiny</td><td>Healthy brain, T1</td><td>436</td><td>100</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">Comparators: linear, cubic-spline and bicubic interpolation; DCSRN; SAINT; ArSSR; I³Net — each re-trained on our data. Grid-based methods (SAINT, I³Net) receive irregular inputs imputed onto their regular grid, or the kept subset.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s tight alt"><div class="wrap"><div class="pn" data-prevnext></div></div></section>
+<script src="../assets/js/site.js"></script>
+<script>
+(async () => {
+  const D = await getIR3C();
+  // ---------- pattern families ----------
+  const FAM = [
+    ['U0', 'uniform'], ['U1', 'mild jitter'], ['U2', 'strong jitter'], ['U3', 'random'], ['U4', 'clustered'], ['U5', 'centre-dense'], ['U6', 'mixed run lengths']];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const N = 153, R = 4, K = Math.round(N / R);
+  function pattern(i) {
+    seed = 11 + i * 97; let k = new Set([0, N - 1]);
+    const add = v => k.add(Math.max(0, Math.min(N - 1, Math.round(v))));
+    if (i === 0) for (let z = 0; z < N; z += R) add(z);
+    if (i === 1) for (let z = R; z < N - 1; z += R) add(z + Math.round((rnd() - .5) * 2.4));
+    if (i === 2) for (let z = R; z < N - 1; z += R) add(z + Math.round((rnd() - .5) * 2 * (R - .6)));
+    if (i === 3) while (k.size < K) add(rnd() * N);
+    if (i === 4) { const nc = 7; for (let c = 0; c < nc; c++) { const s = 4 + c * (N - 10) / (nc - 1) + (rnd() - .5) * 8; for (let j = -3; j <= 2; j++) add(s + j); } }
+    if (i === 5) while (k.size < K) { const u = rnd() + rnd() + rnd(); add(u / 3 * N); }
+    if (i === 6) { let z = 1; while (z < N - 1) { const run = 1 + Math.floor(rnd() * 4); for (let j = 0; j < run; j++) add(z + j); z += run + 2 + Math.floor(rnd() * 8); } }
+    const arr = [...k].sort((a, b) => a - b); let mg = 0; for (let j = 1; j < arr.length; j++) mg = Math.max(mg, arr[j] - arr[j - 1]);
+    return { arr, mg };
+  }
+  const code = ({ arr }) => `<svg class="barcode" viewBox="0 0 ${N} 20" preserveAspectRatio="none"><rect width="${N}" height="20" fill="#ece5d8"/>${arr.map(z => `<rect x="${z}" width=".9" height="20" fill="#2b2622"/>`).join('')}</svg>`;
+  const pats = FAM.map((_, i) => pattern(i));
+  $('#fams').innerHTML = FAM.map(([c, n], i) => `<button data-i="${i}" class="${i === 4 ? 'on' : ''}"><span><b>${c}</b> ${n}</span>${code(pats[i])}<span class="gap">gap ${pats[i].mg}</span></button>`).join('');
+  const st = { f: 4, ds: 'BraTS-GLI' };
+  const nm = { 'Linear': 'Linear', 'Cubic spline': 'Cubic spline', 'Bicubic': 'Bicubic', 'DCSRN': 'DCSRN', 'SAINT-imputation': 'SAINT', 'ArSSR': 'ArSSR', 'I3Net-imputation': 'I³Net', 'IR3C (ours)': 'IR3C (ours)' };
+  const famDraw = () => {
+    const T = D.families[st.ds];
+    const rows = Object.keys(nm).map(k => ({ name: nm[k], value: T[k][st.f], color: k.startsWith('IR3C') ? COL.ours : /Linear|Cubic|Bicubic/.test(k) ? COL.lin : COL.dl, bold: k.startsWith('IR3C') })).sort((a, b) => b.value - a.value);
+    const lo = Math.floor(Math.min(...rows.map(r => r.value)) - 1);
+    barChart($('#fam-plot'), { rows, lo, hi: Math.ceil(rows[0].value + .5), unit: ' dB', rowH: 30 });
+    const d = T.delta[st.f];
+    $('#fam-title').innerHTML = `${FAM[st.f][0]} ${FAM[st.f][1]}: IR3C <span class="ai">${d >= 0 ? '+' : ''}${d.toFixed(2)} dB</span> over the best comparator`;
+  };
+  $('#fams').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.f = +b.dataset.i; $$('#fams button').forEach(x => x.classList.toggle('on', x === b)); famDraw(); });
+  segCtrl($('#fam-ds'), v => { st.ds = v; famDraw(); });
+  famDraw();
+
+  // ---------- uniform ----------
+  const U = { ds: 'BraTS-GLI', m: 'psnr' };
+  const UN = [['Linear', COL.lin], ['Bicubic', '#cfc6b8'], ['DCSRN', COL.dcsrn], ['ArSSR', COL.arssr], ['I3Net', COL.i3], ['SAINT', COL.saint], ['IR3C (ours)', COL.ours]];
+  const fav = { 'BraTS-GLI': [27, 73, 100], 'OAIZIB': [0, 59, 100], 'IXI-tiny': [0, 0, 100] };
+  const dSaint = { 'BraTS-GLI': [-.80, .45, .98], 'OAIZIB': [-.37, .01, .44], 'IXI-tiny': [-2.33, -.85, 1.19] };
+  const uniDraw = () => {
+    const T = D.uniform[U.m];
+    const series = UN.map(([k, c]) => ({ name: k === 'I3Net' ? 'I³Net' : k, color: c, values: T[k][U.ds], bold: k.startsWith('IR3C'), dash: k === 'DCSRN' ? '2 3' : k === 'Bicubic' ? '4 3' : '' }));
+    const all = series.flatMap(s => s.values);
+    lineChart($('#uni .plot'), { xs: [2, 4, 8], xlabels: ['1 in 2', '1 in 4', '1 in 8'], series, ylab: U.m === 'psnr' ? 'PSNR (dB)' : 'SSIM', xlab: 'slices kept (uniform)', unit: U.m === 'psnr' ? ' dB' : '', fmt: v => U.m === 'psnr' ? v.toFixed(2) : v.toFixed(3),
+      ymin: U.m === 'psnr' ? Math.floor(Math.min(...all)) : Math.floor(Math.min(...all) * 20) / 20, ymax: U.m === 'psnr' ? Math.ceil(Math.max(...all)) : Math.min(1, Math.ceil(Math.max(...all) * 20) / 20) });
+    const f = fav[U.ds], d = dSaint[U.ds], sg = v => (v > 0 ? '+' : '') + v.toFixed(2);
+    $('#uni-fav').innerHTML = `<thead><tr><th>IR3C vs SAINT</th><th>1 in 2</th><th>1 in 4</th><th>1 in 8</th></tr></thead><tbody>
+      <tr><td>PSNR difference (dB)</td>${d.map(v => `<td style="color:${v > 0 ? 'var(--ai)' : 'var(--ink2)'};font-weight:600">${sg(v)}</td>`).join('')}</tr>
+      <tr><td>Test volumes favouring IR3C</td>${f.map(v => `<td>${v}%</td>`).join('')}</tr></tbody>`;
+  };
+  $$('#uni [data-c]').forEach(c => segCtrl(c, v => { U[c.dataset.c] = v; uniDraw(); }));
+  uniDraw();
+
+  // ---------- cost ----------
+  const costDraw = r => {
+    const rows = Object.entries(D.cost).map(([k, v]) => ({ name: k === 'I3Net' ? 'I³Net' : k, value: v.seconds[r], color: k.startsWith('IR3C') ? COL.ours : COL.dl, bold: k.startsWith('IR3C'), note: `${v.params_m} M parameters · ${v.tflops[r]} TFLOPs` })).sort((a, b) => a.value - b.value);
+    barChart($('#cost .plot'), { rows, lo: .1, hi: 30, log: true, unit: ' s', fmt: v => v.toFixed(2), rowH: 34, label: 'seconds per volume' });
+  };
+  segCtrl($('#cost [data-c]'), v => costDraw(+v)); costDraw(1);
+})();
+</script>
+</body>
+</html>

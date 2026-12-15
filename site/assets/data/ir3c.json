@@ -1,0 +1,1340 @@
+{
+ "rejection": {
+  "BraTS-GLI": [
+   {
+    "R": 2,
+    "pattern": "none",
+    "rejected": 0,
+    "psnr": {
+     "Linear": 30.17,
+     "Bicubic": 30.46,
+     "DCSRN": 19.73,
+     "SAINT-imp": 33.36,
+     "SAINT-sub": 29.14,
+     "ArSSR": 25.07,
+     "I3Net-imp": 30.39,
+     "I3Net-sub": 27.09,
+     "IR3C": 32.56
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 28.4,
+     "Bicubic": 28.62,
+     "DCSRN": 19.71,
+     "SAINT-imp": 29.75,
+     "SAINT-sub": 28.3,
+     "ArSSR": 24.53,
+     "I3Net-imp": 28.53,
+     "I3Net-sub": 26.55,
+     "IR3C": 30.14
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 27.14,
+     "Bicubic": 27.32,
+     "DCSRN": 19.65,
+     "SAINT-imp": 27.86,
+     "SAINT-sub": 27.3,
+     "ArSSR": 24.03,
+     "I3Net-imp": 27.22,
+     "I3Net-sub": 25.97,
+     "IR3C": 29.03
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 25.96,
+     "Bicubic": 26.12,
+     "DCSRN": 19.55,
+     "SAINT-imp": 26.39,
+     "SAINT-sub": 26.24,
+     "ArSSR": 23.52,
+     "I3Net-imp": 26.02,
+     "I3Net-sub": 25.26,
+     "IR3C": 27.99
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 27.12,
+     "Bicubic": 27.3,
+     "DCSRN": 19.56,
+     "SAINT-imp": 28.15,
+     "SAINT-sub": 26.83,
+     "ArSSR": 24.03,
+     "I3Net-imp": 27.22,
+     "I3Net-sub": 25.68,
+     "IR3C": 28.74
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 25.46,
+     "Bicubic": 25.6,
+     "DCSRN": 19.4,
+     "SAINT-imp": 26.01,
+     "SAINT-sub": 25.32,
+     "ArSSR": 23.3,
+     "I3Net-imp": 25.51,
+     "I3Net-sub": 24.6,
+     "IR3C": 27.27
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 24.09,
+     "Bicubic": 24.19,
+     "DCSRN": 19.19,
+     "SAINT-imp": 24.4,
+     "SAINT-sub": 24.05,
+     "ArSSR": 22.55,
+     "I3Net-imp": 24.13,
+     "I3Net-sub": 23.61,
+     "IR3C": 26.09
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "none",
+    "rejected": 0,
+    "psnr": {
+     "Linear": 26.33,
+     "Bicubic": 26.53,
+     "DCSRN": 22.53,
+     "SAINT-imp": 28.57,
+     "SAINT-sub": 23.58,
+     "ArSSR": 23.79,
+     "I3Net-imp": 26.35,
+     "I3Net-sub": 22.46,
+     "IR3C": 29.01
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 24.79,
+     "Bicubic": 24.93,
+     "DCSRN": 22.02,
+     "SAINT-imp": 25.88,
+     "SAINT-sub": 23.27,
+     "ArSSR": 23.05,
+     "I3Net-imp": 24.83,
+     "I3Net-sub": 22.25,
+     "IR3C": 27.21
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 23.68,
+     "Bicubic": 23.78,
+     "DCSRN": 21.54,
+     "SAINT-imp": 24.32,
+     "SAINT-sub": 22.79,
+     "ArSSR": 22.42,
+     "I3Net-imp": 23.71,
+     "I3Net-sub": 21.92,
+     "IR3C": 26.06
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 22.47,
+     "Bicubic": 22.5,
+     "DCSRN": 20.9,
+     "SAINT-imp": 22.8,
+     "SAINT-sub": 22.0,
+     "ArSSR": 21.65,
+     "I3Net-imp": 22.5,
+     "I3Net-sub": 21.38,
+     "IR3C": 24.86
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 24.08,
+     "Bicubic": 24.17,
+     "DCSRN": 21.66,
+     "SAINT-imp": 25.07,
+     "SAINT-sub": 22.61,
+     "ArSSR": 22.58,
+     "I3Net-imp": 24.12,
+     "I3Net-sub": 21.81,
+     "IR3C": 26.6
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 22.4,
+     "Bicubic": 22.42,
+     "DCSRN": 20.76,
+     "SAINT-imp": 22.92,
+     "SAINT-sub": 21.51,
+     "ArSSR": 21.6,
+     "I3Net-imp": 22.43,
+     "I3Net-sub": 21.02,
+     "IR3C": 25.07
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 21.1,
+     "Bicubic": 21.09,
+     "DCSRN": 19.96,
+     "SAINT-imp": 21.4,
+     "SAINT-sub": 20.55,
+     "ArSSR": 20.7,
+     "I3Net-imp": 21.12,
+     "I3Net-sub": 20.3,
+     "IR3C": 23.69
+    }
+   }
+  ],
+  "OAIZIB": [
+   {
+    "R": 2,
+    "pattern": "none",
+    "rejected": 0,
+    "psnr": {
+     "Linear": 21.03,
+     "Bicubic": 20.77,
+     "DCSRN": 20.58,
+     "SAINT-imp": 22.89,
+     "SAINT-sub": 21.66,
+     "ArSSR": 21.75,
+     "I3Net-imp": 22.02,
+     "I3Net-sub": 20.62,
+     "IR3C": 22.52
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 20.33,
+     "Bicubic": 20.07,
+     "DCSRN": 20.12,
+     "SAINT-imp": 21.7,
+     "SAINT-sub": 21.26,
+     "ArSSR": 21.33,
+     "I3Net-imp": 21.12,
+     "I3Net-sub": 20.37,
+     "IR3C": 22.06
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 19.75,
+     "Bicubic": 19.48,
+     "DCSRN": 19.7,
+     "SAINT-imp": 20.77,
+     "SAINT-sub": 20.74,
+     "ArSSR": 20.94,
+     "I3Net-imp": 20.4,
+     "I3Net-sub": 20.04,
+     "IR3C": 21.72
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 19.21,
+     "Bicubic": 18.93,
+     "DCSRN": 19.28,
+     "SAINT-imp": 19.98,
+     "SAINT-sub": 20.24,
+     "ArSSR": 20.53,
+     "I3Net-imp": 19.75,
+     "I3Net-sub": 19.68,
+     "IR3C": 21.38
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 20.07,
+     "Bicubic": 19.81,
+     "DCSRN": 19.9,
+     "SAINT-imp": 21.3,
+     "SAINT-sub": 20.87,
+     "ArSSR": 21.09,
+     "I3Net-imp": 20.81,
+     "I3Net-sub": 20.08,
+     "IR3C": 21.87
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 19.32,
+     "Bicubic": 19.05,
+     "DCSRN": 19.31,
+     "SAINT-imp": 20.18,
+     "SAINT-sub": 20.16,
+     "ArSSR": 20.52,
+     "I3Net-imp": 19.9,
+     "I3Net-sub": 19.58,
+     "IR3C": 21.41
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 18.74,
+     "Bicubic": 18.47,
+     "DCSRN": 18.84,
+     "SAINT-imp": 19.38,
+     "SAINT-sub": 19.59,
+     "ArSSR": 20.04,
+     "I3Net-imp": 19.22,
+     "I3Net-sub": 19.15,
+     "IR3C": 21.03
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "none",
+    "rejected": 0,
+    "psnr": {
+     "Linear": 19.0,
+     "Bicubic": 18.7,
+     "DCSRN": 19.4,
+     "SAINT-imp": 21.34,
+     "SAINT-sub": 20.01,
+     "ArSSR": 20.46,
+     "I3Net-imp": 20.26,
+     "I3Net-sub": 19.15,
+     "IR3C": 21.35
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 18.59,
+     "Bicubic": 18.28,
+     "DCSRN": 19.07,
+     "SAINT-imp": 20.53,
+     "SAINT-sub": 19.74,
+     "ArSSR": 20.08,
+     "I3Net-imp": 19.72,
+     "I3Net-sub": 18.99,
+     "IR3C": 21.04
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 18.22,
+     "Bicubic": 17.91,
+     "DCSRN": 18.77,
+     "SAINT-imp": 19.83,
+     "SAINT-sub": 19.41,
+     "ArSSR": 19.72,
+     "I3Net-imp": 19.24,
+     "I3Net-sub": 18.79,
+     "IR3C": 20.76
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 17.74,
+     "Bicubic": 17.45,
+     "DCSRN": 18.35,
+     "SAINT-imp": 19.0,
+     "SAINT-sub": 18.95,
+     "ArSSR": 19.21,
+     "I3Net-imp": 18.64,
+     "I3Net-sub": 18.47,
+     "IR3C": 20.37
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 18.44,
+     "Bicubic": 18.14,
+     "DCSRN": 18.92,
+     "SAINT-imp": 20.24,
+     "SAINT-sub": 19.49,
+     "ArSSR": 19.88,
+     "I3Net-imp": 19.52,
+     "I3Net-sub": 18.81,
+     "IR3C": 20.92
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 17.91,
+     "Bicubic": 17.62,
+     "DCSRN": 18.45,
+     "SAINT-imp": 19.3,
+     "SAINT-sub": 18.96,
+     "ArSSR": 19.33,
+     "I3Net-imp": 18.84,
+     "I3Net-sub": 18.43,
+     "IR3C": 20.49
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 17.44,
+     "Bicubic": 17.16,
+     "DCSRN": 18.02,
+     "SAINT-imp": 18.52,
+     "SAINT-sub": 18.44,
+     "ArSSR": 18.78,
+     "I3Net-imp": 18.25,
+     "I3Net-sub": 18.07,
+     "IR3C": 20.08
+    }
+   }
+  ],
+  "IXI-tiny": [
+   {
+    "R": 2,
+    "pattern": "none",
+    "rejected": 0,
+    "psnr": {
+     "Linear": 31.09,
+     "Bicubic": 32.27,
+     "DCSRN": 26.06,
+     "SAINT-imp": 34.66,
+     "SAINT-sub": 28.38,
+     "ArSSR": 24.21,
+     "I3Net-imp": 31.7,
+     "I3Net-sub": 25.77,
+     "IR3C": 32.33
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 28.19,
+     "Bicubic": 28.72,
+     "DCSRN": 25.06,
+     "SAINT-imp": 29.41,
+     "SAINT-sub": 27.37,
+     "ArSSR": 23.54,
+     "I3Net-imp": 28.46,
+     "I3Net-sub": 25.23,
+     "IR3C": 29.41
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 26.44,
+     "Bicubic": 26.73,
+     "DCSRN": 24.23,
+     "SAINT-imp": 27.05,
+     "SAINT-sub": 26.26,
+     "ArSSR": 22.91,
+     "I3Net-imp": 26.59,
+     "I3Net-sub": 24.63,
+     "IR3C": 27.85
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "random",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 24.67,
+     "Bicubic": 24.78,
+     "DCSRN": 23.14,
+     "SAINT-imp": 24.96,
+     "SAINT-sub": 24.83,
+     "ArSSR": 22.14,
+     "I3Net-imp": 24.74,
+     "I3Net-sub": 23.7,
+     "IR3C": 26.56
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 26.85,
+     "Bicubic": 27.21,
+     "DCSRN": 24.29,
+     "SAINT-imp": 27.77,
+     "SAINT-sub": 26.04,
+     "ArSSR": 23.1,
+     "I3Net-imp": 27.05,
+     "I3Net-sub": 24.43,
+     "IR3C": 28.55
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 24.65,
+     "Bicubic": 24.78,
+     "DCSRN": 23.0,
+     "SAINT-imp": 25.07,
+     "SAINT-sub": 24.33,
+     "ArSSR": 22.18,
+     "I3Net-imp": 24.74,
+     "I3Net-sub": 23.3,
+     "IR3C": 26.82
+    }
+   },
+   {
+    "R": 2,
+    "pattern": "burst",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 23.28,
+     "Bicubic": 23.28,
+     "DCSRN": 22.12,
+     "SAINT-imp": 23.49,
+     "SAINT-sub": 23.15,
+     "ArSSR": 21.46,
+     "I3Net-imp": 23.31,
+     "I3Net-sub": 22.5,
+     "IR3C": 25.85
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "none",
+    "rejected": 0,
+    "psnr": {
+     "Linear": 24.82,
+     "Bicubic": 24.82,
+     "DCSRN": 23.03,
+     "SAINT-imp": 27.32,
+     "SAINT-sub": 23.08,
+     "ArSSR": 21.93,
+     "I3Net-imp": 24.79,
+     "I3Net-sub": 21.54,
+     "IR3C": 26.47
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 23.46,
+     "Bicubic": 23.37,
+     "DCSRN": 22.26,
+     "SAINT-imp": 24.86,
+     "SAINT-sub": 23.03,
+     "ArSSR": 21.29,
+     "I3Net-imp": 23.46,
+     "I3Net-sub": 21.29,
+     "IR3C": 25.67
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 22.36,
+     "Bicubic": 22.21,
+     "DCSRN": 21.57,
+     "SAINT-imp": 23.15,
+     "SAINT-sub": 22.47,
+     "ArSSR": 20.77,
+     "I3Net-imp": 22.38,
+     "I3Net-sub": 20.98,
+     "IR3C": 25.0
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "random",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 21.31,
+     "Bicubic": 21.09,
+     "DCSRN": 20.83,
+     "SAINT-imp": 21.72,
+     "SAINT-sub": 21.66,
+     "ArSSR": 20.23,
+     "I3Net-imp": 21.33,
+     "I3Net-sub": 20.53,
+     "IR3C": 24.4
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 10,
+    "psnr": {
+     "Linear": 22.92,
+     "Bicubic": 22.8,
+     "DCSRN": 21.91,
+     "SAINT-imp": 24.15,
+     "SAINT-sub": 22.16,
+     "ArSSR": 21.13,
+     "I3Net-imp": 22.92,
+     "I3Net-sub": 20.96,
+     "IR3C": 25.49
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 20,
+    "psnr": {
+     "Linear": 21.67,
+     "Bicubic": 21.47,
+     "DCSRN": 21.05,
+     "SAINT-imp": 22.36,
+     "SAINT-sub": 21.51,
+     "ArSSR": 20.44,
+     "I3Net-imp": 21.69,
+     "I3Net-sub": 20.45,
+     "IR3C": 24.78
+    }
+   },
+   {
+    "R": 4,
+    "pattern": "burst",
+    "rejected": 30,
+    "psnr": {
+     "Linear": 20.44,
+     "Bicubic": 20.2,
+     "DCSRN": 20.12,
+     "SAINT-imp": 20.82,
+     "SAINT-sub": 20.52,
+     "ArSSR": 19.83,
+     "I3Net-imp": 20.46,
+     "I3Net-sub": 19.77,
+     "IR3C": 24.0
+    }
+   }
+  ]
+ },
+ "uniform": {
+  "psnr": {
+   "Linear": {
+    "BraTS-GLI": [
+     30.17,
+     26.33,
+     22.11
+    ],
+    "OAIZIB": [
+     21.03,
+     19.0,
+     17.53
+    ],
+    "IXI-tiny": [
+     31.09,
+     24.82,
+     20.81
+    ]
+   },
+   "Cubic spline": {
+    "BraTS-GLI": [
+     30.4,
+     26.51,
+     22.03
+    ],
+    "OAIZIB": [
+     20.45,
+     18.47,
+     16.98
+    ],
+    "IXI-tiny": [
+     32.58,
+     24.59,
+     20.15
+    ]
+   },
+   "Bicubic": {
+    "BraTS-GLI": [
+     30.46,
+     26.53,
+     22.12
+    ],
+    "OAIZIB": [
+     20.77,
+     18.7,
+     17.22
+    ],
+    "IXI-tiny": [
+     32.27,
+     24.82,
+     20.51
+    ]
+   },
+   "DCSRN": {
+    "BraTS-GLI": [
+     19.73,
+     22.53,
+     20.27
+    ],
+    "OAIZIB": [
+     20.58,
+     19.4,
+     18.13
+    ],
+    "IXI-tiny": [
+     26.06,
+     23.03,
+     19.45
+    ]
+   },
+   "SAINT": {
+    "BraTS-GLI": [
+     33.36,
+     28.57,
+     23.24
+    ],
+    "OAIZIB": [
+     22.89,
+     21.34,
+     19.83
+    ],
+    "IXI-tiny": [
+     34.66,
+     27.32,
+     22.74
+    ]
+   },
+   "ArSSR": {
+    "BraTS-GLI": [
+     25.07,
+     23.79,
+     21.43
+    ],
+    "OAIZIB": [
+     21.75,
+     20.46,
+     19.12
+    ],
+    "IXI-tiny": [
+     24.21,
+     21.93,
+     20.04
+    ]
+   },
+   "I3Net": {
+    "BraTS-GLI": [
+     30.39,
+     26.35,
+     22.12
+    ],
+    "OAIZIB": [
+     22.02,
+     20.26,
+     18.98
+    ],
+    "IXI-tiny": [
+     31.7,
+     24.79,
+     21.19
+    ]
+   },
+   "Direct output (no anchor)": {
+    "BraTS-GLI": [
+     29.67,
+     26.57,
+     22.97
+    ],
+    "OAIZIB": [
+     22.22,
+     21.02,
+     19.96
+    ],
+    "IXI-tiny": [
+     29.88,
+     25.16,
+     22.88
+    ]
+   },
+   "IR3C (ours)": {
+    "BraTS-GLI": [
+     32.56,
+     29.01,
+     24.21
+    ],
+    "OAIZIB": [
+     22.52,
+     21.35,
+     20.27
+    ],
+    "IXI-tiny": [
+     32.33,
+     26.47,
+     23.93
+    ]
+   }
+  },
+  "ssim": {
+   "Linear": {
+    "BraTS-GLI": [
+     0.984,
+     0.962,
+     0.918
+    ],
+    "OAIZIB": [
+     0.41,
+     0.293,
+     0.228
+    ],
+    "IXI-tiny": [
+     0.989,
+     0.955,
+     0.895
+    ]
+   },
+   "Cubic spline": {
+    "BraTS-GLI": [
+     0.983,
+     0.96,
+     0.91
+    ],
+    "OAIZIB": [
+     0.391,
+     0.278,
+     0.212
+    ],
+    "IXI-tiny": [
+     0.993,
+     0.955,
+     0.889
+    ]
+   },
+   "Bicubic": {
+    "BraTS-GLI": [
+     0.985,
+     0.964,
+     0.921
+    ],
+    "OAIZIB": [
+     0.403,
+     0.285,
+     0.22
+    ],
+    "IXI-tiny": [
+     0.992,
+     0.957,
+     0.893
+    ]
+   },
+   "DCSRN": {
+    "BraTS-GLI": [
+     0.925,
+     0.743,
+     0.874
+    ],
+    "OAIZIB": [
+     0.363,
+     0.278,
+     0.22
+    ],
+    "IXI-tiny": [
+     0.972,
+     0.941,
+     0.866
+    ]
+   },
+   "SAINT": {
+    "BraTS-GLI": [
+     0.989,
+     0.97,
+     0.928
+    ],
+    "OAIZIB": [
+     0.473,
+     0.393,
+     0.328
+    ],
+    "IXI-tiny": [
+     0.995,
+     0.975,
+     0.926
+    ]
+   },
+   "ArSSR": {
+    "BraTS-GLI": [
+     0.983,
+     0.963,
+     0.931
+    ],
+    "OAIZIB": [
+     0.42,
+     0.356,
+     0.303
+    ],
+    "IXI-tiny": [
+     0.987,
+     0.955,
+     0.91
+    ]
+   },
+   "I3Net": {
+    "BraTS-GLI": [
+     0.985,
+     0.967,
+     0.922
+    ],
+    "OAIZIB": [
+     0.427,
+     0.339,
+     0.283
+    ],
+    "IXI-tiny": [
+     0.991,
+     0.955,
+     0.899
+    ]
+   },
+   "Direct output (no anchor)": {
+    "BraTS-GLI": [
+     0.976,
+     0.954,
+     0.912
+    ],
+    "OAIZIB": [
+     0.462,
+     0.392,
+     0.34
+    ],
+    "IXI-tiny": [
+     0.987,
+     0.959,
+     0.933
+    ]
+   },
+   "IR3C (ours)": {
+    "BraTS-GLI": [
+     0.987,
+     0.973,
+     0.944
+    ],
+    "OAIZIB": [
+     0.479,
+     0.412,
+     0.358
+    ],
+    "IXI-tiny": [
+     0.992,
+     0.97,
+     0.948
+    ]
+   }
+  }
+ },
+ "families": {
+  "BraTS-GLI": {
+   "Linear": [
+    26.2,
+    25.03,
+    24.5,
+    23.12,
+    18.45,
+    23.37,
+    21.73,
+    22.7
+   ],
+   "Cubic spline": [
+    26.32,
+    24.96,
+    24.36,
+    22.53,
+    17.01,
+    22.96,
+    20.82,
+    22.1
+   ],
+   "Bicubic": [
+    26.37,
+    25.17,
+    24.61,
+    23.17,
+    18.46,
+    23.42,
+    21.78,
+    22.77
+   ],
+   "DCSRN": [
+    20.84,
+    20.64,
+    20.34,
+    19.78,
+    17.02,
+    19.77,
+    18.83,
+    19.4
+   ],
+   "SAINT-imputation": [
+    28.39,
+    25.65,
+    24.8,
+    23.23,
+    18.49,
+    23.5,
+    21.82,
+    22.91
+   ],
+   "ArSSR": [
+    23.43,
+    22.95,
+    22.65,
+    21.94,
+    18.14,
+    21.98,
+    20.51,
+    21.36
+   ],
+   "I3Net-imputation": [
+    26.29,
+    25.01,
+    24.41,
+    23.06,
+    18.52,
+    23.31,
+    21.79,
+    22.68
+   ],
+   "IR3C (ours)": [
+    28.59,
+    27.37,
+    26.84,
+    25.59,
+    21.42,
+    25.87,
+    24.27,
+    25.23
+   ],
+   "delta": [
+    0.21,
+    1.72,
+    2.04,
+    2.36,
+    2.91,
+    2.38,
+    2.46,
+    2.31
+   ]
+  },
+  "OAIZIB": {
+   "Linear": [
+    19.19,
+    18.68,
+    18.53,
+    18.03,
+    15.87,
+    18.07,
+    17.39,
+    17.76
+   ],
+   "Cubic spline": [
+    18.63,
+    17.71,
+    17.24,
+    15.45,
+    10.57,
+    14.67,
+    14.29,
+    14.99
+   ],
+   "Bicubic": [
+    18.9,
+    18.41,
+    18.27,
+    17.79,
+    15.71,
+    17.83,
+    17.18,
+    17.53
+   ],
+   "DCSRN": [
+    19.37,
+    18.98,
+    18.84,
+    18.35,
+    16.38,
+    18.4,
+    17.81,
+    18.13
+   ],
+   "SAINT-imputation": [
+    21.35,
+    19.85,
+    19.43,
+    18.71,
+    16.19,
+    18.87,
+    17.98,
+    18.5
+   ],
+   "ArSSR": [
+    20.44,
+    20.13,
+    19.99,
+    19.39,
+    16.9,
+    19.49,
+    18.78,
+    19.11
+   ],
+   "I3Net-imputation": [
+    20.42,
+    19.45,
+    19.18,
+    18.59,
+    16.31,
+    18.69,
+    17.98,
+    18.37
+   ],
+   "IR3C (ours)": [
+    21.38,
+    20.99,
+    20.88,
+    20.46,
+    18.59,
+    20.59,
+    19.94,
+    20.24
+   ],
+   "delta": [
+    0.03,
+    0.86,
+    0.89,
+    1.06,
+    1.69,
+    1.1,
+    1.16,
+    1.13
+   ]
+  },
+  "IXI-tiny": {
+   "Linear": [
+    25.57,
+    23.73,
+    23.99,
+    22.64,
+    15.7,
+    22.1,
+    21.33,
+    21.58
+   ],
+   "Cubic spline": [
+    25.78,
+    23.47,
+    23.6,
+    21.38,
+    13.19,
+    19.04,
+    19.7,
+    20.06
+   ],
+   "Bicubic": [
+    25.87,
+    23.77,
+    24.02,
+    22.67,
+    15.68,
+    22.14,
+    21.34,
+    21.6
+   ],
+   "DCSRN": [
+    22.85,
+    22.09,
+    22.21,
+    21.32,
+    15.64,
+    21.03,
+    20.51,
+    20.46
+   ],
+   "SAINT-imputation": [
+    28.24,
+    24.64,
+    24.43,
+    22.93,
+    15.7,
+    22.21,
+    21.48,
+    21.9
+   ],
+   "ArSSR": [
+    22.06,
+    21.6,
+    21.65,
+    21.22,
+    17.76,
+    20.85,
+    20.65,
+    20.62
+   ],
+   "I3Net-imputation": [
+    25.89,
+    23.77,
+    23.86,
+    22.61,
+    15.65,
+    22.1,
+    21.32,
+    21.55
+   ],
+   "IR3C (ours)": [
+    27.58,
+    25.91,
+    25.99,
+    25.2,
+    21.68,
+    24.95,
+    24.28,
+    24.67
+   ],
+   "delta": [
+    -0.66,
+    1.27,
+    1.56,
+    2.27,
+    3.92,
+    2.74,
+    2.79,
+    2.77
+   ]
+  }
+ },
+ "cost": {
+  "DCSRN": {
+   "params_m": 0.22,
+   "tflops": [
+    3.93,
+    8.77,
+    3.93
+   ],
+   "seconds": [
+    1.22,
+    2.57,
+    1.22
+   ]
+  },
+  "SAINT": {
+   "params_m": 3.16,
+   "tflops": [
+    53.67,
+    30.41,
+    18.79
+   ],
+   "seconds": [
+    14.26,
+    8.6,
+    6.01
+   ]
+  },
+  "ArSSR": {
+   "params_m": 6.28,
+   "tflops": [
+    115.57,
+    71.95,
+    33.79
+   ],
+   "seconds": [
+    11.02,
+    6.19,
+    3.64
+   ]
+  },
+  "I3Net": {
+   "params_m": 23.21,
+   "tflops": [
+    82.34,
+    40.07,
+    18.94
+   ],
+   "seconds": [
+    12.62,
+    6.22,
+    2.9
+   ]
+  },
+  "IR3C (ours)": {
+   "params_m": 4.75,
+   "tflops": [
+    0.44,
+    0.44,
+    0.44
+   ],
+   "seconds": [
+    0.26,
+    0.26,
+    0.26
+   ]
+  }
+ },
+ "source": "IR3C_BSPC/tables (tab_rejection_absolute, tab_uniform, tab_families, tab_cost)"
+}

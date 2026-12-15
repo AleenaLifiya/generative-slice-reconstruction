@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Slice Generation</title>
+<meta name="description" content="EUVIP: adjacent-slice ControlNet conditioning for single-anchor diffusion-based MRI volume propagation on knee MRI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-page="euvip" data-root="../">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Overview</a> / Projects / Generative diffusion</div>
+    <h1>Can generative AI <em>create</em> the missing slices?</h1>
+    <p class="lede">Diffusion models — the technology behind modern image generators — can synthesise realistic anatomy. We tested how far one can go when it rebuilds a whole knee volume from a single scanned slice, and whether letting each new slice "see" its neighbour helps.</p>
+    <div class="meta-row" data-meta></div>
+    <p class="paper-title"><b>Paper</b>A Corrective Prior with Bounded Reach: Adjacent-Slice ControlNet Conditioning for Single-Anchor MRI Volume Propagation</p>
+  </div>
+</header>
+
+<section class="s">
+  <div class="wrap split wide-l">
+    <div class="prose rv">
+      <div class="eyebrow">The idea</div>
+      <h2 style="font-size:2rem;margin:10px 0 14px">From one anchor slice to a full volume</h2>
+      <p><b>X-Diffusion</b> is a cross-view diffusion model, originally built for brain MRI. Given one acquired <i>anchor</i> slice and a target depth, it synthesises the slice at that depth. We trained it on knee MRI from the Osteoarthritis Initiative (OAI).</p>
+      <p>Because each slice is predicted <b>independently</b>, nothing ties neighbouring slices together, and fidelity falls the further you move from the anchor.</p>
+      <p>We added a <b>ControlNet</b> branch that conditions every new slice on its already-generated neighbour. That supplies local continuity — but it also turns the model into a chain, where errors could pile up. So we asked: does the neighbour help, and how far does that help reach?</p>
+      <h3>Controlled comparison</h3>
+      <ul>
+        <li>Same frozen base network and sampling settings; the <b>only</b> difference is the neighbour signal.</li>
+        <li>Five held-out OAI knees, eight target depths on both sides of a common anchor, three ControlNet runs.</li>
+        <li>PSNR, MAE, SSIM and LPIPS (perceptual), with paired win counts and effect sizes.</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:12px">Two ways to propagate</div>
+        <svg viewBox="0 0 360 230" style="width:100%"><g font-family="Inter,Arial" font-size="11" font-weight="600">
+          <text x="0" y="14" fill="#2b2622">Base: every slice from the anchor alone</text>
+          <rect x="160" y="26" width="40" height="40" rx="6" fill="#2b2622"/><text x="180" y="51" text-anchor="middle" fill="#f3efe8" font-size="10">anchor</text>
+          <g fill="#ece5d8" stroke="#d8cfc0"><rect x="20" y="86" width="40" height="40" rx="6"/><rect x="80" y="86" width="40" height="40" rx="6"/><rect x="240" y="86" width="40" height="40" rx="6"/><rect x="300" y="86" width="40" height="40" rx="6"/></g>
+          <g stroke="#8b8279" stroke-width="1.4" fill="none"><path d="M170 66 L40 86"/><path d="M175 66 L100 86"/><path d="M185 66 L260 86"/><path d="M190 66 L320 86"/></g>
+          <text x="0" y="160" fill="#9a4f22">+ ControlNet: each slice also sees its neighbour</text>
+          <rect x="160" y="172" width="40" height="40" rx="6" fill="#2b2622"/>
+          <g fill="#f6e6d8" stroke="#c0662f"><rect x="20" y="172" width="40" height="40" rx="6"/><rect x="90" y="172" width="40" height="40" rx="6"/><rect x="230" y="172" width="40" height="40" rx="6"/><rect x="300" y="172" width="40" height="40" rx="6"/></g>
+          <g stroke="#c0662f" stroke-width="2" fill="none" marker-end="url(#a2)"><path d="M160 192 L132 192"/><path d="M90 192 L62 192"/><path d="M200 192 L228 192"/><path d="M270 192 L298 192"/></g>
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0662f"/></marker></defs>
+          <text x="180" y="228" text-anchor="middle" fill="#8b8279" font-weight="500" font-size="10">a chain — continuity, but errors could accumulate</text>
+        </g></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Generated vs real</div><h2>In the paper: propagating from a single slice</h2>
+      <p>One held-out knee, propagated from slice 31. Faithful in the mid-range; towards the far slices thin soft-tissue boundaries blur and anatomy that is not in the anchor is invented.</p></div>
+    <figure class="fig narrow rv" style="margin-bottom:44px"><img class="zoomable" src="../assets/img/euvip_propagation.webp" alt="Ground truth, ControlNet generation and absolute error at three depths">
+      <figcaption style="color:#a39b91">Propagation from slice 31 for one held-out knee: ground truth (top), ControlNet generation (middle), absolute error (bottom). Click to enlarge.</figcaption></figure>
+
+    <div class="sh rv" style="margin-bottom:22px"><div class="eyebrow">Follow-up after the paper</div><h3 style="font-size:1.5rem;margin-top:8px">Guided by the scanned slices: 1 in 4 kept, the rest generated</h3>
+      <p>We then ran the ControlNet with real scanned slices every 4th position, generating each missing slice from its nearest acquired neighbour. Drag across each image. These are the three best-scoring generated slices of the run (PSNR 21.6–22.2 dB), not typical ones.</p></div>
+    <div class="grid g3 rv">
+      <div><div class="swipe" data-a="../assets/img/cn0_gt.webp" data-b="../assets/img/cn0_cn.webp" data-la="Real" data-lb="Generated"></div></div>
+      <div><div class="swipe" data-a="../assets/img/cn1_gt.webp" data-b="../assets/img/cn1_cn.webp" data-la="Real" data-lb="Generated"></div></div>
+      <div><div class="swipe" data-a="../assets/img/cn2_gt.webp" data-b="../assets/img/cn2_cn.webp" data-la="Real" data-lb="Generated"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Results</div><h2>A corrective prior — with a bounded reach</h2>
+      <p>Subject means, base model versus base + ControlNet (five knees). With five subjects no test can reach significance, so we report effect sizes (d<sub>z</sub>) and how many knees improved.</p></div>
+    <div class="split" style="align-items:start">
+      <div class="tbl-wrap rv">
+        <table class="t">
+          <thead><tr><th>Measure</th><th>Base</th><th>+ ControlNet</th><th>Knees improved</th><th>d<sub>z</sub></th></tr></thead>
+          <tbody>
+            <tr><td>LPIPS ↓ (perceptual)</td><td>0.405</td><td class="best">0.384</td><td>5 / 5</td><td>1.76</td></tr>
+            <tr><td>PSNR ↑</td><td>13.84 dB</td><td class="best">15.12 dB</td><td>4 / 5</td><td>1.45</td></tr>
+            <tr><td>MAE ↓</td><td>0.143</td><td class="best">0.124</td><td>4 / 5</td><td>1.24</td></tr>
+            <tr><td>SSIM ↑</td><td>0.324</td><td>0.333</td><td>—</td><td>0.46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rv">
+        <div class="found"><b>Directional, not symmetric.</b> Gains concentrate on the side where the base model is weakest: +1.94 dB PSNR there (5 of 5 knees), versus +0.62 dB on the other side.</div>
+        <div class="found"><b>Bounded reach.</b> The benefit fades along the chain and reverses at the farthest positive depth, where the neighbour itself is no longer reliable.</div>
+        <div class="found"><b>Structure unchanged.</b> SSIM barely moves: the neighbour sharpens appearance more than anatomy.</div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:36px;align-items:start">
+      <div class="honest rv">
+        <h3>Reading the numbers honestly</h3>
+        <ul>
+          <li><b>Absolute fidelity is low</b> — PSNR near 14 dB, SSIM near 0.33, far from diagnostic quality. We read the results as a <i>relative</i> ablation under identical settings.</li>
+          <li>The frozen image autoencoder alone caps quality at roughly 24 dB (we measured this ceiling on brain MRI), and propagating from one slice is a very hard extrapolation.</li>
+          <li>Five subjects: a pilot. Pixel and perceptual scores do not measure anatomical or diagnostic validity — a slice can score well while inventing structure.</li>
+        </ul>
+      </div>
+      <div class="note ai rv"><b>Why it mattered for the programme.</b> Generation from scratch hit a hard ceiling, and the most useful signal was always the <i>acquired</i> data nearby. That pushed us to anchor reconstruction on the scanned slices and only <b>correct</b> them — the idea behind the next two steps.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s tight alt"><div class="wrap"><div class="pn" data-prevnext></div></div></section>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical Interpolation Benchmark</title>
+<meta name="description" content="ICSPIS: a systematic benchmark of 13 classical sparse slice-to-volume MRI reconstruction methods on BraTS 2021 and BraTS-Africa 2023.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-page="icspis" data-root="../">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Overview</a> / Projects / Classical baselines</div>
+    <h1>How far can <em>classical interpolation</em> go on its own?</h1>
+    <p class="lede">Before training any AI, we needed an honest bar to beat. We benchmarked thirteen classical reconstruction methods — the tools already in every imaging library — on brain-tumour MRI with half, a quarter or an eighth of the slices kept.</p>
+    <div class="meta-row" data-meta></div>
+    <p class="paper-title"><b>Paper</b>Sparse Slice-to-Volume MRI Reconstruction: A Systematic Benchmark of Classical Methods</p>
+  </div>
+</header>
+
+<section class="s">
+  <div class="wrap split wide-l">
+    <div class="prose rv">
+      <div class="eyebrow">The question</div>
+      <h2 style="font-size:2rem;margin:10px 0 14px">A rigorous classical baseline did not exist</h2>
+      <p>Deep-learning papers on missing-slice MRI often compare against one or two weak interpolators. We asked: <b>what is the best that classical methods can do</b>, how much does each cost, and where exactly do they break?</p>
+      <h3>Setup</h3>
+      <ul>
+        <li><b>Two cohorts, 45 glioma patients each:</b> BraTS 2021 (FLAIR) and BraTS-Africa 2023 (T2-FLAIR, sub-Saharan scanners — an under-represented population).</li>
+        <li><b>Three sparsity levels:</b> keep 50%, 25% or 12.5% of axial slices (1 in 2, 4 or 8). First and last slices always kept; kept slices restored exactly.</li>
+        <li><b>Six measures:</b> PSNR, MAE, brain-cropped SSIM, LPIPS (perceptual), MAE inside the tumour, and CPU run time — all on the <i>missing</i> slices only.</li>
+        <li><b>Statistics:</b> Friedman test across all 13 methods, then Holm-corrected Wilcoxon tests against the best method.</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:10px">The task in one picture</div>
+        <svg viewBox="0 0 360 170" style="width:100%">
+          <g font-family="Inter,Arial" font-size="10.5">
+            <g id="slices"></g>
+            <line x1="20" y1="150" x2="340" y2="150" stroke="#2b2622" stroke-width="1.2" marker-end="url(#ar)"/>
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b2622"/></marker></defs>
+            <text x="346" y="154" fill="#2b2622">z</text>
+            <path d="M40 70 C 90 30, 140 30, 190 70 S 290 110, 320 70" fill="none" stroke="#a8832b" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="180" y="20" text-anchor="middle" fill="#7a5a1c" font-weight="600">every pixel estimated along z from the kept slices</text>
+          </g>
+        </svg>
+        <div class="legend"><span><i style="background:#2b2622"></i>scanned slice</span><span><i style="background:#e6c9b3"></i>missing slice (to rebuild)</span></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px;gap:12px">
+        <div class="stat"><div class="n">13</div><p>classical methods in four families</p></div>
+        <div class="stat"><div class="n">90</div><p>test patients across two cohorts</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Methods</div><h2>Thirteen methods, four families</h2></div>
+    <div class="grid g4 rv">
+      <div class="card"><h3>Local 1-D interpolation</h3><p>Nearest · Zero-order · Linear · First-order spline · Quadratic · Cubic</p></div>
+      <div class="card"><h3>Fourier domain</h3><p>Sinc / FFT resampling — assumes a band-limited signal</p></div>
+      <div class="card"><h3>Splines &amp; coordinates</h3><p>B-spline (order 3, 5) · Trilinear · Tricubic</p></div>
+      <div class="card"><h3>Regularised inpainting</h3><p>Laplace / PDE · Total variation</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Results at the hardest setting</div><h2>Only 1 in 8 slices kept: who wins?</h2>
+      <p>Mean over 45 patients per cohort. Switch the cohort and the measure; hover any bar.</p></div>
+    <div class="chart rv" id="icspis-chart">
+      <div class="ctrls">
+        <div class="seg" data-c="cohort"><button class="on" data-v="africa">BraTS-Africa 2023</button><button data-v="b21">BraTS 2021</button></div>
+        <div class="seg" data-c="metric"><button class="on" data-v="psnr">PSNR ↑</button><button data-v="ssim">SSIM ↑</button><button data-v="mae">MAE ↓</button><button data-v="lat">Run time ↓</button></div>
+      </div>
+      <p class="cap" id="icspis-cap"></p>
+      <div class="plot"></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Linear, first-order spline and trilinear give identical reconstructions on a uniform slice grid, as do B-spline (3) and tricubic. Run time is Google Colab CPU time per volume, comparable between methods only.</p>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">What it looks like</div><h2>Good interpolation versus a broken assumption</h2>
+      <p>A BraTS-Africa patient with 12.5% of slices kept: real slice, reconstruction, and error map (blue = small, red = large).</p></div>
+    <div class="ctrls rv" style="margin-bottom:14px">
+      <div class="seg" id="q-method" style="background:#2f2a25"><button class="on" data-v="quadratic">Quadratic</button><button data-v="bspline">B-spline</button><button data-v="sincfft">Sinc (FFT)</button></div>
+      <div class="seg" id="q-cohort" style="background:#2f2a25"><button class="on" data-v="2023">BraTS-Africa 2023</button><button data-v="2021">BraTS 2021</button></div>
+    </div>
+    <figure class="fig dark rv"><img id="q-img" class="zoomable" src="../assets/img/icspis_2023_quadratic.webp" alt="Ground truth, reconstruction and error map"></figure>
+    <p class="muted small" style="margin-top:12px">Sinc (FFT) assumes a smooth, band-limited signal. A tumour boundary is anything but, so it rings, and displaces and corrupts the tumour region, with a far larger error inside the tumour than Quadratic.</p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">What we found</div>
+      <h2 style="font-size:2rem;margin:10px 0 16px">Strong, fast — and not enough</h2>
+      <div class="found"><b>Polynomial interpolation is the best trade-off.</b> Quadratic and Cubic lead on BraTS-Africa (Cubic 25.58 dB PSNR, Quadratic 0.809 SSIM at 1 in 8), at about 0.1 s per volume.</div>
+      <div class="found"><b>Fancier is not better.</b> B-splines cost 20–30× more time for no gain; PDE and TV inpainting are slower and worse.</div>
+      <div class="found"><b>Fourier methods fail on pathology.</b> Sinc interpolation collapses at high sparsity.</div>
+      <div class="found"><b>The ceiling is low.</b> Even the best method reaches only 0.675 (BraTS 2021) and 0.809 (BraTS-Africa) SSIM at 1 in 8: tissue structure that falls between slices cannot be recovered by interpolation alone.</div>
+    </div>
+    <div class="rv">
+      <div class="honest">
+        <h3>Limitations</h3>
+        <ul>
+          <li>Retrospective simulation on preprocessed, isotropic volumes: no thick-slice partial-volume effects or patient motion.</li>
+          <li>Run times are relative implementation timings on one CPU notebook, not clinical throughput.</li>
+          <li>The tumour outline shown in figures is the reference label, not a segmentation we ran.</li>
+        </ul>
+      </div>
+      <div class="note ai" style="margin-top:16px"><b>Why it mattered for the programme.</b> It fixed the baseline every later model must beat, and showed that any learned method has to <i>add</i> anatomical knowledge, not just smoother blending. Linear interpolation later became the anchor of our own model.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s tight alt"><div class="wrap"><div class="pn" data-prevnext></div></div></section>
+
+<script src="../assets/js/site.js"></script>
+<script>
+// slice-stack illustration
+(() => { let h = ''; for (let i = 0; i < 17; i++) { const x = 30 + i * 18, k = i % 4 === 0;
+  h += `<rect x="${x}" y="${k ? 56 : 60}" width="${k ? 9 : 8}" height="${k ? 80 : 72}" rx="2" fill="${k ? '#2b2622' : '#f6e6d8'}" stroke="${k ? '#2b2622' : '#e0b394'}" ${k ? '' : 'stroke-dasharray="3 2"'}/>`; }
+  document.getElementById('slices').innerHTML = h; })();
+
+// 12.5% table (paper Table I)
+const M = ['Nearest', 'Zero-Order', 'Linear', 'Slinear', 'Quadratic', 'Cubic', 'B-Spline (3)', 'B-Spline (5)', 'Trilinear', 'Tricubic', 'Sinc (FFT)', 'PDE/Laplace', 'TV-Regularised'];
+const D = {
+  b21: { psnr: [18.75, 16.16, 20.73, 20.73, 20.59, 20.55, 20.52, 20.37, 20.73, 20.52, 14.31, 19.55, 19.23], ssim: [.675, .547, .654, .654, .654, .641, .645, .630, .654, .645, .421, .489, .445],
+         mae: [.0732, .1013, .0629, .0629, .0643, .0652, .0653, .0671, .0629, .0653, .1356, .0761, .0799], lat: [38, 63, 126, 68, 159, 163, 3420, 3540, 938, 3330, 212, 24710, 21700] },
+  africa: { psnr: [21.02, 17.51, 25.14, 25.14, 25.56, 25.58, 25.54, 25.41, 25.14, 25.54, 13.92, 21.65, 21.47], ssim: [.788, .668, .798, .798, .809, .803, .803, .794, .798, .803, .527, .615, .580],
+         mae: [.0535, .0833, .0355, .0355, .0337, .0341, .0342, .0353, .0355, .0342, .1342, .0593, .0620], lat: [18, 33, 62, 37, 94, 100, 2450, 2620, 670, 2420, 121, 15030, 10900] } };
+const fam = n => /Sinc/.test(n) ? '#c58a5a' : /PDE|TV/.test(n) ? '#9b8aa6' : /B-Spline|Tri/.test(n) ? '#7f9a78' : '#6d7f8c';
+const st = { cohort: 'africa', metric: 'psnr' };
+const caps = { psnr: 'PSNR on missing brain voxels (dB) — higher is better.', ssim: 'Structural similarity on brain-cropped missing slices — higher is better.', mae: 'Mean absolute error on missing brain voxels — lower is better.', lat: 'CPU run time per volume (seconds, log scale) — lower is better.' };
+function draw() {
+  const v = D[st.cohort][st.metric], low = st.metric === 'mae' || st.metric === 'lat';
+  const best = low ? Math.min(...v) : Math.max(...v);
+  let rows = M.map((n, i) => ({ name: n, value: st.metric === 'lat' ? v[i] / 1000 : v[i], color: fam(n), bold: v[i] === best }));
+  rows.sort((a, b) => low ? a.value - b.value : b.value - a.value);
+  const opt = { psnr: { lo: 10, hi: 27, fmt: x => x.toFixed(2), unit: ' dB' }, ssim: { lo: .3, hi: .85, fmt: x => x.toFixed(3) }, mae: { lo: 0, hi: .14, fmt: x => x.toFixed(4) }, lat: { lo: .01, hi: 30, log: true, fmt: x => x < 1 ? x.toFixed(2) : x.toFixed(1), unit: ' s' } }[st.metric];
+  if (st.metric === 'lat') opt.lo = .01;
+  barChart($('#icspis-chart .plot'), { rows, rowH: 27, ...opt });
+  $('#icspis-cap').textContent = caps[st.metric] + ' Colour = method family.';
+}
+$$('#icspis-chart [data-c]').forEach(c => segCtrl(c, v => { st[c.dataset.c] = v; draw(); }));
+draw();
+// qualitative switcher
+const q = { m: 'quadratic', c: '2023' }, qs = () => $('#q-img').src = `../assets/img/icspis_${q.c}_${q.m}.webp`;
+segCtrl($('#q-method'), v => { q.m = v; qs(); }); segCtrl($('#q-cohort'), v => { q.c = v; qs(); });
+</script>
+</body>
+</html>

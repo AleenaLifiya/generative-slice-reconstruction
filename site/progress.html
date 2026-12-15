@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress and Timeline</title>
+<meta name="description" content="Everything done so far in the Generative Slice Reconstruction programme: papers, studies, milestones and what comes next.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="progress" data-root="">
+<header class="phead">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Overview</a> / Progress</div>
+    <h1>Progress so far — <em>and what comes next</em></h1>
+    <p class="lede">A single place to see every output of the programme: where each paper stands, the milestones behind it, and the plan ahead.</p>
+  </div>
+</header>
+
+<section class="s tight">
+  <div class="wrap">
+    <div class="sh rv" style="margin-bottom:22px"><div class="eyebrow">At a glance</div><h2>Outputs and their status</h2></div>
+    <div class="tbl-wrap rv" id="status"></div>
+    <div class="grid g4 rv" style="margin-top:22px">
+      <div class="stat"><div class="n">6</div><p>connected studies, from classical baselines to a critical review</p></div>
+      <div class="stat"><div class="n">3</div><p>anatomies and datasets: brain tumour, healthy brain, knee</p></div>
+      <div class="stat"><div class="n">7</div><p>classical and deep-learning comparators re-trained and tested on equal terms</p></div>
+      <div class="stat ai"><div class="n">2</div><p>public interactive tools: this explorer and the "real or reconstructed?" viewer</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Timeline</div><h2>How the work unfolded</h2><p>Filter by study. Gold-filled dots are papers and public outputs; orange dots are our model's milestones.</p></div>
+    <div class="ctrls tl-filter rv"><div class="seg" id="tl-f"></div></div>
+    <div class="tl rv" id="tl"></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Next steps</div><h2>Where the programme goes from here</h2></div>
+    <div class="grid g3 rv">
+      <div class="card"><h3>Radiologist reading</h3><p>Blinded reading of reconstructed and real scans (export prepared), so clinical readers judge the reconstructions rather than metrics alone.</p></div>
+      <div class="card"><h3>Prospective fast scans</h3><p>Test on scans actually acquired with fewer slices, and on real motion-corrupted acquisitions, instead of simulated slice removal.</p></div>
+      <div class="card"><h3>Geometry-aware uncertainty</h3><p>Bring gap geometry into our model's uncertainty, so warnings stay calibrated exactly where slices are missing.</p></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/site.js"></script>
+<script>
+// status board from SITE.projects
+$('#status').innerHTML = SITE.projects.map(p => `<a class="status-row" href="${p.href}"><span><b>${p.n}. ${p.title}</b><br><span class="k">${p.short}</span></span><span class="k">${p.tag}</span><span class="k">${p.venue}</span><span class="pill ${p.star ? 'ai' : 'gold'}">${p.status}</span></a>`).join('');
+
+// timeline: [when, project id, title, text, kind]  kind: pub | ai | ''
+const TL = [
+  ['Mid 2026', 'icspis', 'Classical benchmark built', 'Thirteen classical methods, two BraTS cohorts including BraTS-Africa, three sparsity levels, with Friedman and Holm-corrected Wilcoxon statistics.', ''],
+  ['Jun 2026', 'euvip', 'X-Diffusion + ControlNet on knee MRI', 'Cross-view diffusion trained on OAI knees; adjacent-slice ControlNet branch added and evaluated as a controlled ablation.', ''],
+  ['Jul 2026', 'ir3c', 'Learned baselines re-implemented', 'ArSSR adapted as a fair through-plane baseline; SAINT, I³Net and DCSRN later trained on the same splits.', ''],
+  ['Jul 2026', 'residual', 'The autoencoder ceiling', 'Measured that the frozen Stable-Diffusion autoencoder alone caps brain FLAIR quality at about 24 dB, below linear interpolation at 1 in 2 and 1 in 4.', ''],
+  ['Jul 2026', 'residual', 'Residual diffusion: L3B and L3C', 'Diffusion predicts only a correction to interpolation; the hard image anchor (L3C) beats the latent residual on SSIM in 9 of 9 subjects and on tumour Dice in 8 of 8.', ''],
+  ['Jul 2026', 'residual', 'Irregular-sampling robustness pilot', 'Inference-only test on irregular masks: interpolation was best in absolute terms but degraded most; learned models degraded gracefully. This set the irregular-sampling agenda.', ''],
+  ['Jul 2026', 'euvip', 'EUVIP paper accepted', 'Accepted with revisions; camera-ready reframed the motivation and added a ground-truth-vs-generated figure, with no change to reported numbers.', 'pub'],
+  ['Jul 2026', 'residual', 'VAE-free image residual (IR1)', 'Dropping the autoencoder: a light image-space correction network becomes the first learned model to beat linear interpolation on brain MRI.', 'ai'],
+  ['Sep 2026', 'ir3c', 'IR3C on brain tumour + downstream segmentation', 'The 3-D anchored model trained across factors and slice patterns; tumour segmentation on reconstructed scans evaluated.', 'ai'],
+  ['Sep 2026', 'ir3c', 'IR3C transfers to knee and healthy brain', 'Fine-tuned on OAI-ZIB knee and IXI-tiny brain with the same recipe; clear gains over linear interpolation on both.', 'ai'],
+  ['Sep 2026', 'isbi', 'Probabilistic IR3C', 'A second output head predicts per-voxel uncertainty with almost no loss in accuracy; uncertainty flags the largest errors (AUROC 0.89–0.94).', 'ai'],
+  ['Oct 2026', 'review', 'Review manuscript', 'Critical review of 183 studies on image-domain MRI reconstruction and super-resolution, with a public research matrix.', 'pub'],
+  ['Oct 2026', 'ir3c', 'Architecture, ablations and explainability', 'Backbone and loss ablations, attribution maps, and a voxel-based-morphometry check on healthy brains.', ''],
+  ['Oct 2026', 'ir3c', 'Slice rejection on all three datasets', 'Ten methods compared when 10–30% of acquired slices are discarded for motion: at 20–30% rejection IR3C leads the best competitor by 0.8–3.2 dB.', 'ai'],
+  ['Oct 2026', 'isbi', 'Uncertainty transfer study and ISBI paper', 'Calibrated uncertainty fails on clustered gaps (down to 49% coverage) unless the model is told the gap geometry. Code released publicly.', 'pub'],
+  ['Nov 2026', 'icspis', 'ICSPIS presentation', 'Classical benchmark presented at the conference.', 'pub'],
+  ['Nov 2026', 'ir3c', 'Radiologist review set and public viewer', 'Blinded and diagnostic volumes exported for a reader study; a public "real or reconstructed?" viewer released.', 'pub'],
+  ['Dec 2026', 'ir3c', 'Journal manuscript for BSPC', 'Full revision of the IR3C manuscript; every checkpoint re-selected on 122 validation volumes before final testing.', 'ai'],
+  ['Dec 2026', 'all', 'GITEX poster and project website', 'Whole-programme roll-up poster for the public, and this website.', 'pub'],
+];
+const NAME = Object.fromEntries(SITE.projects.map(p => [p.id, p.tag]));
+const chips = [['all', 'All']].concat(SITE.projects.map(p => [p.id, p.tag]));
+$('#tl-f').innerHTML = chips.map(([v, t], i) => `<button data-v="${v}" class="${i ? '' : 'on'}">${t}</button>`).join('');
+const draw = f => $('#tl').innerHTML = TL.filter(t => f === 'all' || t[1] === f || t[1] === 'all').map(([w, p, h, x, k]) => {
+  const pr = SITE.projects.find(q => q.id === p);
+  return `<div class="tl-m ${k}"><div class="when">${w}</div><h3>${h}</h3><p>${x}</p><div class="tags">${pr ? `<a class="pill ${pr.star ? 'ai' : 'gold'}" href="${pr.href}" style="text-decoration:none">${pr.tag}</a>` : '<span class="pill">Programme</span>'}</div></div>`;
+}).join('');
+segCtrl($('#tl-f'), draw); draw('all');
+</script>
+</body>
+</html>

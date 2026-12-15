@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Slice Reconstruction</title>
+<meta name="description" content="Scan fewer MRI slices and let AI rebuild the rest: a research programme on fast, robust and uncertainty-aware missing-slice MRI reconstruction.">
+<meta property="og:title" content="Generative Slice Reconstruction for Accelerated, Patient-Centred MRI">
+<meta property="og:description" content="Scan fewer slices. Let AI rebuild the rest — and tell us where it is unsure.">
+<meta property="og:image" content="assets/img/brain_x4_sag_ir3c.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3Crect x='7' y='11' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='15' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='7' y='19' width='22' height='2' fill='%23c0662f'/%3E%3Crect x='3' y='24' width='26' height='3' rx='1.5' fill='%232b2622'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="home" data-root="">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <svg class="stripes"></svg>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Research programme · University of Dubai</div>
+      <h1>Scan fewer slices.<br><em>Let AI rebuild the rest.</em></h1>
+      <p class="lede">An MRI scan is a stack of thin 2-D slices, and every slice costs time in the scanner. We develop AI that <b>reconstructs the slices that were never scanned</b> — or that were thrown away because the patient moved — and that <b>tells us where it is unsure</b>.</p>
+      <div class="btns">
+        <a class="btn primary" href="explore.html">Explore real scans in 3-D <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#journey">Our research journey</a>
+      </div>
+      <p class="authors-line"><b>Aleena Lifiya Jeffy</b> · Mohammed Q. Alkhatib · Marouane Tliba · Aladine Chetouani · Nour Aburaed</p>
+    </div>
+    <div class="hero-figure">
+      <div class="swipe" id="hero-swipe" data-a="assets/img/brain_x4_sag_sparse.webp" data-b="assets/img/brain_x4_sag_ir3c.webp" data-la="What the scanner keeps" data-lb="Our AI reconstruction"></div>
+      <div class="ctrls" style="margin-top:12px">
+        <div class="seg" id="hero-pairs" style="background:#2f2a25">
+          <button class="on" data-v="sparse|ir3c">Scanned vs AI</button>
+          <button data-v="linear|ir3c">Linear vs AI</button>
+          <button data-v="ir3c|gt">AI vs real scan</button>
+        </div>
+      </div>
+      <p class="cap">Drag across the image. A brain-tumour scan seen from the side, <b style="color:var(--ivory)">only 1 in 4 slices scanned</b> (the thin bright lines). A held-out test patient the model never saw.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROBLEM ============ -->
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Why it matters</div><h2>Every slice costs scan time. Can AI safely fill the gaps?</h2>
+      <p>Faster MRI means shorter waiting lists, less discomfort, and fewer repeated scans. Scanning fewer slices is the simplest way to save time — but the gaps between slices can hide small structures, and many patients cannot lie still long enough for a clean scan.</p></div>
+    <div class="split wide-r">
+      <div class="grid rv">
+        <div class="card icon-card"><svg viewBox="0 0 48 48" fill="none" stroke="#a8832b" stroke-width="3.2" stroke-linecap="round"><circle cx="24" cy="26" r="17"/><path d="M24 15v11l7 5M18 4h12"/></svg>
+          <div><h3>MRI is slow</h3><p>Slices are recorded one after another. More slices means more time in the scanner — and longer waiting lists.</p></div></div>
+        <div class="card icon-card"><svg viewBox="0 0 48 48" fill="none" stroke="#a8832b" stroke-width="3.2" stroke-linecap="round"><circle cx="24" cy="9" r="5"/><path d="M24 16v15M14 22l10-4 10 4M18 44l6-13 6 13"/><path d="M6 20c-2 4-2 8 0 12M42 20c2 4 2 8 0 12" stroke-width="2.6"/></svg>
+          <div><h3>People move</h3><p>Children, older patients and people in pain find it hard to lie still. Blurred slices are discarded, or the whole scan is repeated.</p></div></div>
+        <div class="card icon-card"><svg viewBox="0 0 48 48" fill="none" stroke="#a8832b" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h36M6 24h36M6 36h36"/><circle cx="31" cy="18" r="3" fill="#a8832b" stroke="none"/></svg>
+          <div><h3>Gaps hide detail</h3><p>Widely spaced slices save time, but small structures between them can be blurred or missed.</p></div></div>
+      </div>
+      <div class="rv">
+        <div class="eyebrow" style="margin-bottom:12px">The questions we set out to answer</div>
+        <div class="grid" style="gap:10px">
+          <div class="card" style="padding:16px 20px"><b>1.</b> How far can classical interpolation go on its own?</div>
+          <div class="card" style="padding:16px 20px"><b>2.</b> Can generative AI create missing slices faithfully?</div>
+          <div class="card" style="padding:16px 20px"><b>3.</b> Does it still work when slices are irregular or discarded for motion?</div>
+          <div class="card" style="padding:16px 20px"><b>4.</b> Can the AI tell us where it is unsure?</div>
+          <div class="card" style="padding:16px 20px"><b>5.</b> Can other AI tools, such as tumour segmentation, use the rebuilt scans?</div>
+          <div class="card" style="padding:16px 20px"><b>6.</b> What does the published evidence actually support?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="s dark">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">The core idea</div>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin:10px 0 16px">Anchor, then correct.</h2>
+      <p class="muted" style="font-size:1.06rem">Simple <b style="color:var(--ivory)">linear interpolation</b> blends neighbouring scanned slices. It never invents anatomy, but it blurs and leaves staircase steps. Our model keeps that safe starting point and learns only a <b style="color:var(--ai-light)">small correction</b> on top of it.</p>
+      <p class="muted">If the AI adds nothing, you still get interpolation — and the slices that were actually scanned are always kept exactly as acquired.</p>
+      <a class="btn primary" href="projects/ir3c.html" style="margin-top:8px">How our model works →</a>
+    </div>
+    <div class="rv">
+      <div class="eq">
+        <figure><img src="assets/img/brain_x4_sag_linear.webp" alt="Linear interpolation"><figcaption>Linear interpolation</figcaption></figure><div class="op">+</div>
+        <figure><img src="assets/img/brain_x4_sag_corr.webp" alt="Learned correction"><figcaption class="ai">AI correction</figcaption></figure><div class="op">=</div>
+        <figure><img src="assets/img/brain_x4_sag_ir3c.webp" alt="Result"><figcaption class="ai">Rebuilt scan</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="s" id="journey">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">How we answered them</div><h2>Our research journey: from generating slices to correcting them</h2>
+      <p>Six connected studies. Each step answered one question and shaped the next. Click any step for the full story, figures and numbers.</p></div>
+    <div class="journey">
+
+      <div class="jrow rv"><div class="jdot">1</div>
+        <a class="jcard" href="projects/icspis.html">
+          <div><span class="pill gold">Classical baselines · ICSPIS</span><h3>Set the bar: classical interpolation</h3>
+            <p>We benchmarked 13 classical methods on brain-tumour MRI, including the BraTS-Africa cohort, keeping 1 in 2, 1 in 4 or 1 in 8 slices.</p>
+            <div class="found"><b>Found:</b> simple polynomial interpolation is a strong, fast baseline — but none recovers tissue structure well at high sparsity, and Fourier (sinc) methods fail on pathology.</div>
+            <span class="more">Read the benchmark →</span></div>
+          <div class="jvis c3"><figure><img loading="lazy" src="assets/img/icspis_gt.webp" alt=""><figcaption>Real</figcaption></figure><figure><img loading="lazy" src="assets/img/icspis_bspline.webp" alt=""><figcaption>B-spline</figcaption></figure><figure><img loading="lazy" src="assets/img/icspis_sinc.webp" alt=""><figcaption>Sinc (FFT)</figcaption></figure></div>
+        </a></div>
+
+      <div class="jrow rv"><div class="jdot">2</div>
+        <a class="jcard" href="projects/euvip.html">
+          <div><span class="pill gold">Generative diffusion · EUVIP</span><h3>Generate missing slices with diffusion</h3>
+            <p>We adapted X-Diffusion to rebuild a knee volume from a single scanned slice, and added a ControlNet that lets each new slice see its neighbour.</p>
+            <div class="found"><b>Found:</b> neighbour conditioning fixes the weakest direction (better perceptual quality in 5 of 5 knees) — but pure generation stays far from the real scan.</div>
+            <span class="more">Read the study →</span></div>
+          <div class="jvis c2"><figure><img loading="lazy" src="assets/img/cn0_gt.webp" alt=""><figcaption>Real knee slice</figcaption></figure><figure><img loading="lazy" src="assets/img/cn0_cn.webp" alt=""><figcaption>Generated (1 in 4 scanned)</figcaption></figure></div>
+        </a></div>
+
+      <div class="jrow rv"><div class="jdot">3</div>
+        <a class="jcard" href="projects/residual.html">
+          <div><span class="pill gold">Internal study</span><h3>From generating to correcting</h3>
+            <p>Instead of generating slices from scratch, the diffusion model predicts only a correction to linear interpolation.</p>
+            <div class="found"><b>Found:</b> anchoring on interpolation gave better tumour outlines than generating from scratch in 8 of 8 test brains — but plain interpolation still scored higher, pointing us to a lighter, image-space model.</div>
+            <span class="more">See the bridging experiments →</span></div>
+          <div class="jvis">
+            <svg viewBox="0 0 330 80" style="width:100%"><g font-family="Inter,Arial" font-size="10" font-weight="600" text-anchor="middle">
+              <rect x="2" y="4" width="92" height="52" rx="8" fill="#ece5d8" stroke="#d8cfc0"/><text x="48" y="27" fill="#2b2622">Linear</text><text x="48" y="41" fill="#2b2622">interpolation</text>
+              <text x="112" y="37" font-size="20" fill="#8b8279">+</text>
+              <rect x="128" y="4" width="92" height="52" rx="8" fill="#f6e6d8" stroke="#c0662f"/><text x="174" y="23" fill="#9a4f22">AI predicts</text><text x="174" y="36" fill="#9a4f22">only the</text><text x="174" y="49" fill="#9a4f22">correction</text>
+              <text x="238" y="37" font-size="20" fill="#8b8279">=</text>
+              <rect x="254" y="4" width="74" height="52" rx="8" fill="#2b2622"/><text x="291" y="27" fill="#f3efe8">Rebuilt</text><text x="291" y="41" fill="#f3efe8">slice</text>
+              <text x="165" y="74" font-size="9" font-weight="500" fill="#8b8279">If the AI adds nothing, you still get linear interpolation.</text></g></svg>
+          </div>
+        </a></div>
+
+      <div class="jrow star rv"><div class="jdot">4</div>
+        <a class="jcard" href="projects/ir3c.html">
+          <div><span class="pill ai">Our model · Journal manuscript</span><h3>IR3C: anchor, then correct — in 3-D</h3>
+            <p>A fast 3-D network adds a learned correction on top of linear interpolation. One network handles every slice pattern — regular, irregular, or with motion-damaged slices removed — on brain-tumour, healthy-brain and knee MRI.</p>
+            <div class="found"><b>Found:</b> +0.9 to 3.9 dB over every competitor on irregular slice patterns, +0.8 to 3.2 dB when 20–30% of slices are discarded, and a whole 3-D scan in 0.26 s.</div>
+            <span class="more">Read about our model →</span></div>
+          <div class="jvis c3"><figure><img loading="lazy" src="assets/img/brain_x4_sag_linear.webp" alt=""><figcaption>Linear</figcaption></figure><figure><img loading="lazy" src="assets/img/brain_x4_sag_ir3c.webp" alt=""><figcaption class="ai">Our model</figcaption></figure><figure><img loading="lazy" src="assets/img/brain_x4_sag_gt.webp" alt=""><figcaption>Real</figcaption></figure></div>
+        </a></div>
+
+      <div class="jrow rv"><div class="jdot">5</div>
+        <a class="jcard" href="projects/isbi.html">
+          <div><span class="pill gold">Uncertainty · ISBI</span><h3>Know when to doubt</h3>
+            <p>AI reconstructions can come with an uncertainty map. But warnings calibrated on regularly spaced scans — do they still hold when the gaps are irregular?</p>
+            <div class="found"><b>Found:</b> no. On clustered gaps, ranges meant to cover 90% of pixels covered as little as 49% — unless the model is told the gap geometry (78–92%).</div>
+            <span class="more">Read the uncertainty study →</span></div>
+          <div class="jvis c3"><figure><img loading="lazy" src="assets/img/uq_case_002_recon.webp" alt=""><figcaption>Reconstruction</figcaption></figure><figure><img loading="lazy" src="assets/img/uq_case_002_err.webp" alt=""><figcaption>Actual error</figcaption></figure><figure><img loading="lazy" src="assets/img/uq_case_002_std.webp" alt=""><figcaption class="ai">AI's uncertainty</figcaption></figure></div>
+        </a></div>
+
+      <div class="jrow rv"><div class="jdot">6</div>
+        <a class="jcard" href="projects/review.html">
+          <div><span class="pill gold">Literature review · under review</span><h3>Can a learned reconstruction stand in for an acquired image?</h3>
+            <p>A critical review of 183 studies (2020–2026) on AI reconstruction and super-resolution for MRI, placing our own work in the field.</p>
+            <div class="found"><b>Found:</b> only 16% of studies test on a really degraded input; most evidence is simulated. Learned reconstructions are conditional estimates, not stand-ins for an acquired image.</div>
+            <span class="more">Read the review summary →</span></div>
+          <div class="grid g3" style="gap:8px">
+            <div class="stat" style="padding:14px"><div class="n" style="font-size:1.9rem">183</div><p style="font-size:.78rem">studies appraised</p></div>
+            <div class="stat" style="padding:14px"><div class="n" style="font-size:1.9rem">59</div><p style="font-size:.78rem">datasets mapped</p></div>
+            <div class="stat ai" style="padding:14px"><div class="n" style="font-size:1.9rem">16<small>%</small></div><p style="font-size:.78rem">test a real degraded input</p></div>
+          </div>
+        </a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section class="s alt">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Key findings</div><h2>Robust where real scans go wrong</h2>
+      <p>Measured on held-out test scans from three datasets: brain tumour (BraTS, 88 patients), healthy brain (IXI, 100) and knee (OAI-ZIB, 103). PSNR (in decibels) measures how close a reconstruction is to the real scan: higher is better.</p></div>
+    <div class="grid g4 rv">
+      <div class="stat ai"><div class="n">+0.8–3.2<small>dB</small></div><p>over the best competitor when 20–30% of slices are discarded for motion</p></div>
+      <div class="stat ai"><div class="n">+0.9–3.9<small>dB</small></div><p>over every competitor on six irregular slice patterns</p></div>
+      <div class="stat"><div class="n">0.26<small>s</small></div><p>per 3-D scan, one network for every pattern — 5 to 55× faster than deep-learning baselines</p></div>
+      <div class="stat"><div class="n">94–95<small>%</small></div><p>of tumour scans: segmentation closest to the full-scan result after 30% of slices were lost</p></div>
+    </div>
+    <div class="split wide-l" style="margin-top:28px;align-items:stretch">
+      <div class="chart rv" data-chart="rejection">
+        <h3>The more slices lost to motion, the wider our lead: <span class="ai lead-n"></span></h3>
+        <p class="cap">Mean PSNR on held-out test scans. Hover the points. Choose the dataset, how slices are lost, and how many were scanned to begin with.</p>
+        <div class="ctrls">
+          <div class="seg" data-ctrl="ds"><button class="on" data-v="BraTS-GLI">Brain tumour</button><button data-v="IXI-tiny">Healthy brain</button><button data-v="OAIZIB">Knee</button></div>
+          <div class="seg" data-ctrl="pat"><button class="on" data-v="burst">Bursts</button><button data-v="random">Random</button></div>
+          <div class="seg" data-ctrl="R"><button data-v="2">1 in 2</button><button class="on" data-v="4">1 in 4</button></div>
+        </div>
+        <div class="plot"></div>
+      </div>
+      <div class="honest rv">
+        <h3>Limitations and lessons</h3>
+        <ul>
+          <li><b>Regular, dense sampling.</b> When every second slice is kept at even spacing, the best deep-learning baseline (SAINT) is still more accurate. Our model leads once slices are irregular or discarded.</li>
+          <li><b>Generation vs correction.</b> Generating slices from scratch can invent anatomy; correcting interpolation keeps results close to the acquired data.</li>
+          <li><b>Uncertainty must know the geometry.</b> Uncertainty calibrated on regular scans under-covers irregular gaps.</li>
+          <li><b>Image scores are not diagnoses.</b> PSNR and SSIM measure fidelity, not diagnostic value. Next: blinded radiologist reading, and prospective fast scans.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPLORER ============ -->
+<section class="s dark" id="explore">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Try it yourself</div><h2>Look inside real 3-D reconstructions</h2>
+      <p>Seven held-out test scans — brain tumour, healthy brain and knee — with 1 in 2, 4 or 8 slices kept. Scroll through the volume, swipe between methods, and switch on the error map.</p></div>
+    <div class="viewer rv" data-lazy data-view="inplane" data-compare="linear|ours"></div>
+    <p class="center small muted" style="margin-top:16px">Want the full-screen version? <a href="explore.html" style="color:var(--ai-light)">Open the scan explorer →</a> · Or test your eye: <a data-link="viewerQuiz" target="_blank" rel="noopener" style="color:var(--ai-light)">real or reconstructed?</a></p>
+  </div>
+</section>
+
+<!-- ============ OUTPUTS ============ -->
+<section class="s">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Outputs</div><h2>Papers and studies</h2>
+      <p>Each step of the programme has its own page with methods, figures, results and honest limitations.</p></div>
+    <div class="grid g3" data-project-cards></div>
+    <div class="center" style="margin-top:32px"><a class="btn line" href="progress.html">See the full progress timeline →</a></div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="s alt" id="team">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Team</div><h2>Who we are</h2>
+      <p>A collaboration between the University of Dubai, the American University of Sharjah and Université Sorbonne Paris Nord (L2TI).</p></div>
+    <div class="team rv" id="team-grid"></div>
+    <div class="logos rv"><img src="assets/img/logo_ud.webp" alt="University of Dubai"><img src="assets/img/logo_aus.webp" alt="American University of Sharjah"><img src="assets/img/logo_uspn.webp" alt="Université Sorbonne Paris Nord"></div>
+  </div>
+</section>
+
+<script src="assets/js/site.js"></script>
+<script>
+  // hero swipe pairs
+  const H = 'assets/img/brain_x4_sag_', L = { sparse: 'What the scanner keeps', linear: 'Linear interpolation', ir3c: 'Our AI reconstruction', gt: 'Real full scan' };
+  segCtrl($('#hero-pairs'), v => { const [a, b] = v.split('|'); $('#hero-swipe').setSwipe(H + a + '.webp', H + b + '.webp', L[a], L[b]); });
+  $('#team-grid').innerHTML = SITE.team.map(p => `<div class="person"><div class="av">${p.ini}</div><b>${p.name}</b><span>${p.aff}</span></div>`).join('');
+</script>
+</body>
+</html>
